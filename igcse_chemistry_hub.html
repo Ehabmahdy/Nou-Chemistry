@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGCSE Grade 10 Chemistry — Complete Learning Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAF7;
+  --surface: #FFFFFF;
+  --surface2: #F4F3EF;
+  --border: #E2E0D8;
+  --border2: #CCC9BC;
+  --text: #1A1A18;
+  --text2: #5A5950;
+  --text3: #8C8A7E;
+  --green: #1D7A5F;
+  --green-light: #E8F5EF;
+  --green-mid: #5DCAA5;
+  --blue: #2563EB;
+  --blue-light: #EFF6FF;
+  --amber: #B45309;
+  --amber-light: #FEF3C7;
+  --red: #DC2626;
+  --red-light: #FEF2F2;
+  --teal: #0E7490;
+  --teal-light: #E0F7FA;
+  --purple: #6D28D9;
+  --purple-light: #F5F3FF;
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.6; }
+
+/* HEADER */
+.header { background: linear-gradient(135deg, #7F77DD 0%, #D4537E 35%, #D85A30 65%, #BA7517 100%); color: #fff; padding: 2.5rem 2rem 2rem; }
+.header-inner { max-width: 1100px; margin: 0 auto; }
+.header-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; color: rgba(255,255,255,0.85); text-transform: uppercase; margin-bottom: .5rem; }
+.header-title { font-family: 'DM Serif Display', serif; font-size: 36px; line-height: 1.1; margin-bottom: .5rem; }
+.header-sub { font-size: 14px; color: rgba(255,255,255,0.8); }
+.header-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1rem; }
+.header-badge { padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; background: rgba(255,255,255,.2); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+/* NAV */
+.nav-outer { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+.nav-inner { max-width: 1100px; margin: 0 auto; padding: .75rem 2rem; display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-btn { padding: 6px 14px; font-size: 13px; font-weight: 500; border: 1px solid var(--border); border-radius: 20px; background: var(--bg); color: var(--text2); cursor: pointer; transition: all .2s; font-family: 'DM Sans', sans-serif; }
+.nav-btn:hover { background: var(--surface2); border-color: var(--border2); }
+.nav-btn.active { background: var(--green); border-color: var(--green); color: #fff; }
+
+/* MAIN */
+.main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+.module { display: none; }
+.module.active { display: block; }
+.mod-header { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+.mod-title { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--text); margin-bottom: 4px; }
+.mod-sub { font-size: 14px; color: var(--text3); }
+
+/* TABS */
+.tabs { display: flex; gap: 4px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.tab { padding: 7px 16px; font-size: 13px; font-weight: 500; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; background: var(--surface); color: var(--text2); transition: all .15s; font-family: 'DM Sans', sans-serif; }
+.tab:hover { background: var(--surface2); }
+.tab.active { background: var(--green); border-color: var(--green); color: #fff; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* CARDS */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
+.card-title { font-size: 14px; font-weight: 600; margin-bottom: .75rem; color: var(--text); }
+.key-fact { background: var(--green-light); border-left: 3px solid var(--green); padding: .75rem 1rem; border-radius: 0 var(--radius) var(--radius) 0; margin-bottom: 1rem; font-size: 14px; color: #0F4F3A; }
+
+/* CONCEPT GRID */
+.cg { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap: 10px; margin-bottom: 1rem; }
+.cg-box { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: .75rem 1rem; }
+.cg-box h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.cg-box p { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+/* TABLE */
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: var(--surface2); font-weight: 600; padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); color: var(--text); }
+td { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--text2); }
+tr:last-child td { border-bottom: none; }
+
+/* BADGES */
+.badge { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+.b-green { background: var(--green-light); color: var(--green); }
+.b-blue { background: var(--blue-light); color: var(--blue); }
+.b-amber { background: var(--amber-light); color: var(--amber); }
+.b-red { background: var(--red-light); color: var(--red); }
+.b-teal { background: var(--teal-light); color: var(--teal); }
+.b-purple { background: var(--purple-light); color: var(--purple); }
+
+/* QUIZ */
+.q-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1rem; }
+.q-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text3); margin-bottom: .5rem; }
+.q-progress { background: var(--surface2); border-radius: 4px; height: 4px; margin-bottom: 1rem; overflow: hidden; }
+.q-progress-fill { height: 100%; background: var(--green); border-radius: 4px; transition: width .3s; }
+.q-text { font-size: 15px; font-weight: 500; margin-bottom: 1rem; color: var(--text); line-height: 1.5; }
+.q-opts { display: flex; flex-direction: column; gap: 8px; }
+.q-opt { padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; font-size: 14px; background: var(--surface); color: var(--text); text-align: left; transition: all .15s; font-family: 'DM Sans', sans-serif; }
+.q-opt:hover:not(:disabled) { background: var(--surface2); border-color: var(--border2); }
+.q-opt.correct { background: var(--green-light); border-color: var(--green); color: #0F4F3A; }
+.q-opt.wrong { background: var(--red-light); border-color: var(--red); color: #7F1D1D; }
+.q-feedback { margin-top: .75rem; padding: .75rem 1rem; border-radius: var(--radius); font-size: 13px; display: none; }
+.q-feedback.show { display: block; }
+.q-feedback.ok { background: var(--green-light); color: #0F4F3A; }
+.q-feedback.no { background: var(--red-light); color: #7F1D1D; }
+.btn-green { padding: 9px 20px; background: var(--green); color: #fff; border: none; border-radius: var(--radius); font-size: 14px; font-weight: 500; cursor: pointer; margin-top: 1rem; font-family: 'DM Sans', sans-serif; transition: background .15s; }
+.btn-green:hover { background: #155F49; }
+.btn-outline { padding: 7px 16px; background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); font-size: 13px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .15s; }
+.btn-outline:hover { background: var(--surface2); }
+
+/* CHECKLIST */
+.cl { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.cl li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; }
+.cb { width: 18px; height: 18px; min-width: 18px; border: 1.5px solid var(--border2); border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; margin-top: 2px; transition: all .15s; font-size: 11px; }
+.cb.done { background: var(--green); border-color: var(--green); color: #fff; }
+
+/* PAST PAPER */
+.pp-q { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1.25rem; }
+.pp-meta { display: flex; gap: 8px; align-items: center; margin-bottom: .75rem; flex-wrap: wrap; }
+.pp-marks { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text3); }
+.pp-ans { margin-top: 1rem; padding: 1rem; background: var(--surface2); border-radius: var(--radius); font-size: 13px; color: var(--text2); display: none; border-left: 3px solid #534AB7; }
+.pp-ans.show { display: block; }
+.pp-ans strong { color: var(--green); }
+
+/* REVISION SCHEDULE */
+.week-block { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); margin-bottom: 1rem; overflow: hidden; }
+.week-header { padding: 1rem 1.25rem; background: var(--surface2); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.week-title { font-weight: 600; font-size: 15px; }
+.week-badge { font-size: 12px; color: var(--text3); font-family: 'JetBrains Mono', monospace; }
+.week-body { padding: 1rem 1.25rem; display: none; }
+.week-body.open { display: block; }
+.day-row { display: grid; grid-template-columns: 80px 1fr 100px; gap: 12px; padding: .5rem 0; border-bottom: 1px solid var(--border); font-size: 13px; align-items: start; }
+.day-row:last-child { border-bottom: none; }
+.day-label { font-weight: 600; color: var(--text); }
+.day-task { color: var(--text2); }
+.day-type { text-align: right; }
+
+/* INTERACTIVE elements */
+.slider-row { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+.slider-label { font-size: 13px; color: var(--text2); min-width: 120px; }
+input[type=range] { flex: 1; accent-color: var(--green); }
+.slider-val { font-size: 14px; font-weight: 600; min-width: 60px; color: var(--green); font-family: 'JetBrains Mono', monospace; }
+.result-box { background: var(--green-light); border-radius: var(--radius); padding: 1rem 1.25rem; font-size: 18px; font-weight: 600; color: var(--green); margin-top: .5rem; font-family: 'JetBrains Mono', monospace; }
+
+/* PH BAR */
+.ph-row { display: flex; align-items: center; gap: 10px; padding: 3px 0; cursor: default; }
+.ph-num { width: 28px; text-align: right; font-size: 12px; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+.ph-bar { height: 10px; border-radius: 5px; min-width: 6px; }
+.ph-lbl { font-size: 12px; color: var(--text2); }
+
+/* REACTIVITY */
+.metal-pill { display: inline-block; margin: 4px; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; cursor: pointer; transition: transform .1s; }
+.metal-pill:hover { transform: scale(1.05); }
+
+/* BOND SELECTOR */
+.bond-btn { padding: 8px 18px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; cursor: pointer; background: var(--surface); color: var(--text2); margin: 4px; font-family: 'DM Sans', sans-serif; transition: all .2s; }
+.bond-btn:hover { background: var(--surface2); }
+.bond-result { background: var(--surface2); border-radius: var(--radius); padding: .75rem 1rem; font-size: 14px; min-height: 60px; margin-top: .75rem; }
+
+/* ELECTROLYSIS INTERACTIVE */
+.elec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.elec-box { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: .75rem 1rem; text-align: center; }
+.elec-box h4 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.elec-box p { font-size: 12px; color: var(--text2); }
+.electrode { font-size: 22px; margin-bottom: 6px; }
+
+/* MOLES CALCULATOR */
+.calc-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
+.calc-input { padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 14px; font-family: 'JetBrains Mono', monospace; background: var(--surface); color: var(--text); width: 100%; }
+.calc-label { font-size: 12px; color: var(--text3); margin-bottom: 4px; }
+
+/* SECTION DIVIDER */
+.sdiv { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text3); margin: 1.5rem 0 .75rem; font-family: 'JetBrains Mono', monospace; }
+
+/* SCORE DISPLAY */
+.score-circle { width: 100px; height: 100px; border-radius: 50%; border: 4px solid var(--green); display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 1.5rem auto; }
+.score-num { font-size: 28px; font-weight: 700; color: var(--green); }
+.score-sub { font-size: 12px; color: var(--text3); }
+
+@media (max-width: 600px) {
+  .main { padding: 1rem; }
+  .header { padding: 1.5rem 1rem 1rem; }
+  .header-title { font-size: 26px; }
+  .nav-inner { padding: .5rem 1rem; }
+  .calc-grid { grid-template-columns: 1fr; }
+  .elec-grid { grid-template-columns: 1fr; }
+}
+
+/* COLOURFUL MODULE BANNERS */
+.mod-banner { border-radius: var(--radius-lg); padding: .85rem 1.25rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 14px; }
+.mod-banner .mod-icon { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.28); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.mod-banner .mod-title-text { font-family: 'DM Serif Display', serif; font-size: 22px; color: #fff; line-height: 1.15; }
+.mod-banner .mod-sub-text  { font-size: 12px; color: rgba(255,255,255,.85); margin-top: 1px; }
+
+/* Per-topic active-tab colour overrides */
+[data-mod="atomic"]   .tab.active { background: #1D9E75; border-color: #1D9E75; }
+[data-mod="bonding"]  .tab.active { background: #7F77DD; border-color: #7F77DD; }
+[data-mod="reactions"].tab.active { background: #D85A30; border-color: #D85A30; }
+[data-mod="acids"]    .tab.active { background: #378ADD; border-color: #378ADD; }
+[data-mod="metals"]   .tab.active { background: #D4537E; border-color: #D4537E; }
+[data-mod="organic"]  .tab.active { background: #BA7517; border-color: #BA7517; }
+[data-mod="moles"]    .tab.active { background: #639922; border-color: #639922; }
+[data-mod="rates"]    .tab.active { background: #E24B4A; border-color: #E24B4A; }
+[data-mod="electro"]  .tab.active { background: #085041; border-color: #085041; }
+[data-mod="pastpaper"].tab.active { background: #534AB7; border-color: #534AB7; }
+[data-mod="schedule"] .tab.active { background: #D4537E; border-color: #D4537E; }
+
+/* Coloured concept boxes per module */
+.cg-box.teal   { background: #E1F5EE; border-color: #9FE1CB; } .cg-box.teal   h4 { color: #085041; }
+.cg-box.purple { background: #EEEDFE; border-color: #CECBF6; } .cg-box.purple h4 { color: #26215C; }
+.cg-box.coral  { background: #FAECE7; border-color: #F5C4B3; } .cg-box.coral  h4 { color: #4A1B0C; }
+.cg-box.blue   { background: #E6F1FB; border-color: #B5D4F4; } .cg-box.blue   h4 { color: #042C53; }
+.cg-box.pink   { background: #FBEAF0; border-color: #F4C0D1; } .cg-box.pink   h4 { color: #4B1528; }
+.cg-box.amber  { background: #FAEEDA; border-color: #FAC775; } .cg-box.amber  h4 { color: #412402; }
+.cg-box.green  { background: #EAF3DE; border-color: #C0DD97; } .cg-box.green  h4 { color: #173404; }
+.cg-box.red    { background: #FCEBEB; border-color: #F7C1C1; } .cg-box.red    h4 { color: #501313; }
+
+/* Coloured key-fact banners */
+.key-fact.teal   { background: #E1F5EE; border-color: #1D9E75; color: #085041; }
+.key-fact.purple { background: #EEEDFE; border-color: #7F77DD; color: #26215C; }
+.key-fact.coral  { background: #FAECE7; border-color: #D85A30; color: #4A1B0C; }
+.key-fact.blue   { background: #E6F1FB; border-color: #378ADD; color: #042C53; }
+.key-fact.pink   { background: #FBEAF0; border-color: #D4537E; color: #4B1528; }
+.key-fact.amber  { background: #FAEEDA; border-color: #BA7517; color: #412402; }
+.key-fact.green  { background: #EAF3DE; border-color: #639922; color: #173404; }
+.key-fact.red    { background: #FCEBEB; border-color: #E24B4A; color: #501313; }
+
+/* Coloured nav buttons */
+.nav-btn[data-col="teal"]   { border-color: #1D9E75; color: #0F6E56; }
+.nav-btn[data-col="teal"].active   { background: #1D9E75; color: #fff; }
+.nav-btn[data-col="purple"] { border-color: #7F77DD; color: #534AB7; }
+.nav-btn[data-col="purple"].active { background: #7F77DD; color: #fff; }
+.nav-btn[data-col="coral"]  { border-color: #D85A30; color: #993C1D; }
+.nav-btn[data-col="coral"].active  { background: #D85A30; color: #fff; }
+.nav-btn[data-col="blue"]   { border-color: #378ADD; color: #185FA5; }
+.nav-btn[data-col="blue"].active   { background: #378ADD; color: #fff; }
+.nav-btn[data-col="pink"]   { border-color: #D4537E; color: #993556; }
+.nav-btn[data-col="pink"].active   { background: #D4537E; color: #fff; }
+.nav-btn[data-col="amber"]  { border-color: #BA7517; color: #854F0B; }
+.nav-btn[data-col="amber"].active  { background: #BA7517; color: #fff; }
+.nav-btn[data-col="green"]  { border-color: #639922; color: #3B6D11; }
+.nav-btn[data-col="green"].active  { background: #639922; color: #fff; }
+.nav-btn[data-col="red"]    { border-color: #E24B4A; color: #A32D2D; }
+.nav-btn[data-col="red"].active    { background: #E24B4A; color: #fff; }
+.nav-btn[data-col="dark-teal"]  { border-color: #085041; color: #085041; }
+.nav-btn[data-col="dark-teal"].active  { background: #085041; color: #fff; }
+.nav-btn[data-col="indigo"] { border-color: #534AB7; color: #3C3489; }
+.nav-btn[data-col="indigo"].active { background: #534AB7; color: #fff; }
+.nav-btn[data-col="deep-pink"] { border-color: #D4537E; color: #72243E; }
+.nav-btn[data-col="deep-pink"].active { background: #D4537E; color: #fff; }
+
+/* Score ring colour via inline style on .score-circle */
+.score-circle { border-color: var(--green); }
+
+/* Week block header colour strip */
+.week-header { border-left: 4px solid #1D9E75; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-label">IGCSE · Grade 10 · Cambridge</div>
+    <div class="header-title">Chemistry<br>Learning Hub</div>
+    <div class="header-sub">9 modules · Notes · Quizzes · Past-paper questions · 1-Week Paper 4 intensive plan</div>
+    <div class="header-badges">
+      <span class="header-badge">Atomic Structure</span>
+      <span class="header-badge">Bonding</span>
+      <span class="header-badge">Reactions</span>
+      <span class="header-badge">Acids &amp; Bases</span>
+      <span class="header-badge">Metals</span>
+      <span class="header-badge">Organic Chemistry</span>
+      <span class="header-badge">Moles &amp; Calculations</span>
+      <span class="header-badge">Rates of Reaction</span>
+      <span class="header-badge">Electrochemistry</span>
+    </div>
+  </div>
+</div>
+
+<div class="nav-outer">
+  <div class="nav-inner">
+    <button class="nav-btn active" data-col="teal"      onclick="switchMod('atomic',this)">&#x269B; Atomic</button>
+    <button class="nav-btn" data-col="purple"    onclick="switchMod('bonding',this)">&#x26AF; Bonding</button>
+    <button class="nav-btn" data-col="coral"     onclick="switchMod('reactions',this)">&#x1F9EA; Reactions</button>
+    <button class="nav-btn" data-col="blue"      onclick="switchMod('acids',this)">&#x1F9F4; Acids &amp; Bases</button>
+    <button class="nav-btn" data-col="pink"      onclick="switchMod('metals',this)">&#x26CF; Metals</button>
+    <button class="nav-btn" data-col="amber"     onclick="switchMod('organic',this)">&#x1F9F6; Organic</button>
+    <button class="nav-btn" data-col="green"     onclick="switchMod('moles',this)">&#x2696; Moles</button>
+    <button class="nav-btn" data-col="red"       onclick="switchMod('rates',this)">&#x26A1; Rates</button>
+    <button class="nav-btn" data-col="dark-teal" onclick="switchMod('electro',this)">&#x26A1; Electrochem</button>
+    <button class="nav-btn" data-col="indigo"    onclick="switchMod('pastpaper',this)">&#x1F4DD; Past Papers</button>
+    <button class="nav-btn" data-col="deep-pink" onclick="switchMod('schedule',this)">&#x1F4C5; Paper 4 Plan</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ═══════════ ATOMIC ═══════════ -->
+<div class="module active" id="m-atomic" data-mod="atomic">
+  <div class="mod-banner" style="background:#1D9E75">
+    <div class="mod-icon">&#x269B;</div>
+    <div><div class="mod-title-text">Atomic Structure &amp; Periodic Table</div><div class="mod-sub-text">Subatomic particles &middot; Electron configuration &middot; Periodic trends</div></div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('atomic','notes',this)">Notes</button>
+    <button class="tab" onclick="switchTab('atomic','quiz',this)">Quiz</button>
+    <button class="tab" onclick="switchTab('atomic','checklist',this)">Checklist</button>
+  </div>
+  <div class="tab-panel active" id="atomic-notes">
+    <div class="key-fact">Protons = atomic number. Neutrons = mass number − protons. Electrons = protons (neutral atom).</div>
+    <div class="cg">
+      <div class="cg-box"><h4>Proton</h4><p>Charge +1, mass 1 amu, in nucleus</p></div>
+      <div class="cg-box"><h4>Neutron</h4><p>Charge 0, mass 1 amu, in nucleus</p></div>
+      <div class="cg-box"><h4>Electron</h4><p>Charge −1, mass ≈ 0, in shells</p></div>
+      <div class="cg-box"><h4>Isotopes</h4><p>Same protons, different neutrons. Same element, different mass.</p></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Electron Shell Filling</div>
+      <div class="tbl-wrap"><table>
+        <tr><th>Shell</th><th>Max electrons</th><th>Example — Na (Z=11)</th></tr>
+        <tr><td>1st</td><td>2</td><td>2</td></tr>
+        <tr><td>2nd</td><td>8</td><td>8</td></tr>
+        <tr><td>3rd</td><td>8 (IGCSE)</td><td>1</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Periodic Trends</div>
+      <div class="cg">
+        <div class="cg-box"><h4>Across a period →</h4><p>Atomic radius ↓. Ionisation energy ↑. Metallic character ↓.</p></div>
+        <div class="cg-box"><h4>Down a group ↓</h4><p>Atomic radius ↑. Ionisation energy ↓. Group I more reactive. Group VII less reactive.</p></div>
+        <div class="cg-box"><h4>Group number</h4><p>= number of outer electrons (main groups)</p></div>
+        <div class="cg-box"><h4>Period number</h4><p>= number of electron shells occupied</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="atomic-quiz"><div id="qc-atomic"></div></div>
+  <div class="tab-panel" id="atomic-checklist"><div class="card"><ul class="cl" id="cl-atomic"></ul></div></div>
+</div>
+
+<!-- ═══════════ BONDING ═══════════ -->
+<div class="module" id="m-bonding" data-mod="bonding">
+  <div class="mod-banner" style="background:#7F77DD">
+    <div class="mod-icon">&#x26AF;</div>
+    <div><div class="mod-title-text">Bonding</div><div class="mod-sub-text">Ionic &middot; Covalent &middot; Metallic &middot; Structures &amp; Properties</div></div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('bonding','notes',this)">Notes</button>
+    <button class="tab" onclick="switchTab('bonding','tool',this)">Bond Identifier</button>
+    <button class="tab" onclick="switchTab('bonding','quiz',this)">Quiz</button>
+    <button class="tab" onclick="switchTab('bonding','checklist',this)">Checklist</button>
+  </div>
+  <div class="tab-panel active" id="bonding-notes">
+    <div class="key-fact">Ionic: metal + non-metal (electron transfer). Covalent: non-metal + non-metal (sharing). Metallic: metal lattice + delocalised electrons.</div>
+    <div class="cg">
+      <div class="cg-box"><h4>Ionic</h4><p>Electron transfer. Giant ionic lattice. High MP. Conducts when molten/aqueous.</p></div>
+      <div class="cg-box"><h4>Simple covalent</h4><p>Electron sharing. Low MP. Non-conductor.</p></div>
+      <div class="cg-box"><h4>Giant covalent</h4><p>Diamond, SiO₂, graphite. Very high MP. Non-conductor (except graphite).</p></div>
+      <div class="cg-box"><h4>Metallic</h4><p>Sea of delocalised e⁻. High MP. Good conductor. Malleable.</p></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Properties Comparison</div>
+      <div class="tbl-wrap"><table>
+        <tr><th>Property</th><th>Ionic</th><th>Simple Covalent</th><th>Giant Covalent</th><th>Metallic</th></tr>
+        <tr><td>Melting point</td><td><span class="badge b-red">High</span></td><td><span class="badge b-green">Low</span></td><td><span class="badge b-red">Very high</span></td><td><span class="badge b-red">High</span></td></tr>
+        <tr><td>Electrical conductivity</td><td>Molten/aq only</td><td>None</td><td>None*</td><td>Always</td></tr>
+        <tr><td>Solubility (water)</td><td>Often soluble</td><td>Often insoluble</td><td>Insoluble</td><td>Insoluble</td></tr>
+        <tr><td>Hardness</td><td>Hard, brittle</td><td>Soft</td><td>Very hard</td><td>Variable</td></tr>
+      </table></div>
+      <p style="font-size:12px;color:var(--text3);margin-top:.5rem">*Graphite is the exception — conducts due to one free electron per carbon.</p>
+    </div>
+  </div>
+  <div class="tab-panel" id="bonding-tool">
+    <div class="card">
+      <div class="card-title">Bond Type Identifier</div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:1rem">Select what types of elements are combining:</p>
+      <div>
+        <button class="bond-btn" onclick="showBond('ionic')">Metal + Non-metal</button>
+        <button class="bond-btn" onclick="showBond('covalent')">Non-metal + Non-metal</button>
+        <button class="bond-btn" onclick="showBond('metallic')">Metal + Metal</button>
+        <button class="bond-btn" onclick="showBond('giant')">C, Si, or SiO₂</button>
+      </div>
+      <div class="bond-result" id="bond-result">Select a combination to identify the bond type.</div>
+    </div>
+  </div>
+  <div class="tab-panel" id="bonding-quiz"><div id="qc-bonding"></div></div>
+  <div class="tab-panel" id="bonding-checklist"><div class="card"><ul class="cl" id="cl-bonding"></ul></div></div>
+</div>
+
+<!-- ═══════════ REACTIONS ═══════════ -->
+<div class="module" id="m-reactions" data-mod="reactions">
+  <div class="mod-banner" style="background:#D85A30">
+    <div class="mod-icon">&#x1F9EA;</div>
+    <div><div class="mod-title-text">Chemical Reactions &amp; Equations</div><div class="mod-sub-text">Types &middot; Balancing &middot; Energy changes &middot; Redox</div></div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('reactions','notes',this)">Notes</button>
+    <button class="tab" onclick="switchTab('reactions','balance',this)">Balance Practice</button>
+    <button class="tab" onclick="switchTab('reactions','quiz',this)">Quiz</button>
+    <button class="tab" onclick="switchTab('reactions','checklist',this)">Checklist</button>
+  </div>
+  <div class="tab-panel active" id="reactions-notes">
+    <div class="key-fact">Law of conservation of mass: atoms are never created or destroyed — only rearranged.</div>
+    <div class="cg">
+      <div class="cg-box"><h4>Synthesis</h4><p>A + B → AB</p></div>
+      <div class="cg-box"><h4>Decomposition</h4><p>AB → A + B</p></div>
+      <div class="cg-box"><h4>Displacement</h4><p>A + BC → AC + B</p></div>
+      <div class="cg-box"><h4>Redox</h4><p>OIL RIG: Oxidation Is Loss, Reduction Is Gain (electrons)</p></div>
+      <div class="cg-box"><h4>Exothermic</h4><p>Energy released. ΔH negative. Temp rises.</p></div>
+      <div class="cg-box"><h4>Endothermic</h4><p>Energy absorbed. ΔH positive. Temp falls.</p></div>
+    </div>
+    <div class="card">
+      <div class="card-title">State Symbols</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span class="badge b-teal">(s) solid</span>
+        <span class="badge b-blue">(l) liquid</span>
+        <span class="badge b-amber">(g) gas</span>
+        <span class="badge b-red">(aq) aqueous solution</span>
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="reactions-balance">
+    <div class="card">
+      <div class="card-title">Equation Balancing Practice</div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:1rem">Click "Reveal" to see the balanced equation and a step-by-step hint.</p>
+      <div id="balance-container"></div>
+    </div>
+  </div>
+  <div class="tab-panel" id="reactions-quiz"><div id="qc-reactions"></div></div>
+  <div class="tab-panel" id="reactions-checklist"><div class="card"><ul class="cl" id="cl-reactions"></ul></div></div>
+</div>
+
+<!-- ═══════════ ACIDS ═══════════ -->
+<div class="module" id="m-acids" data-mod="acids">
+  <div class="mod-banner" style="background:#378ADD">
+    <div class="mod-icon">&#x1F9F4;</div>
+    <div><div class="mod-title-text">Acids, Bases &amp; Salts</div><div class="mod-sub-text">pH &middot; Neutralisation &middot; Salt preparation &middot; Indicators</div></div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('acids','notes',this)">Notes</button>
+    <button class="tab" onclick="switchTab('acids','phscale',this)">pH Scale</button>
+    <button class="tab" onclick="switchTab('acids','quiz',this)">Quiz</button>
+    <button class="tab" onclick="switchTab('acids','checklist',this)">Checklist</button>
+  </div>
+  <div class="tab-panel active" id="acids-notes">
+    <div class="key-fact">Acid = proton donor (releases H⁺). Base = proton acceptor. Alkali = soluble base. Neutralisation: acid + base → salt + water.</div>
+    <div class="cg">
+      <div class="cg-box"><h4>Strong acids</h4><p>Fully dissociate. HCl, H₂SO₄, HNO₃.</p></div>
+      <div class="cg-box"><h4>Weak acids</h4><p>Partially dissociate. CH₃COOH (ethanoic), H₂CO₃.</p></div>
+      <div class="cg-box"><h4>Alkalis</h4><p>Soluble bases. NaOH, KOH, Ca(OH)₂, NH₃(aq).</p></div>
+      <div class="cg-box"><h4>Amphoteric</h4><p>Acts as acid AND base. Al₂O₃, ZnO, H₂O.</p></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Salt Preparation Summary</div>
+      <div class="tbl-wrap"><table>
+        <tr><th>Salt type</th><th>Method</th><th>Example</th></tr>
+        <tr><td>Soluble (not Na/K)</td><td>Acid + excess metal/oxide/carbonate → filter + evaporate</td><td>CuSO₄ from CuO + H₂SO₄</td></tr>
+        <tr><td>Na, K, NH₄ salts</td><td>Titration (no excess)</td><td>NaCl from NaOH + HCl</td></tr>
+        <tr><td>Insoluble</td><td>Precipitation (mix two solutions)</td><td>BaSO₄ from BaCl₂ + Na₂SO₄</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Common Indicators</div>
+      <div class="tbl-wrap"><table>
+        <tr><th>Indicator</th><th>Acid</th><th>Neutral</th><th>Alkali</th></tr>
+        <tr><td>Litmus</td><td>Red</td><td>Purple</td><td>Blue</td></tr>
+        <tr><td>Universal indicator</td><td>Red/orange</td><td>Green</td><td>Blue/violet</td></tr>
+        <tr><td>Phenolphthalein</td><td>Colourless</td><td>Colourless</td><td>Pink</td></tr>
+        <tr><td>Methyl orange</td><td>Red</td><td>Orange</td><td>Yellow</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <div class="tab-panel" id="acids-phscale">
+    <div class="card">
+      <div class="card-title">pH Scale — 0 to 14</div>
+      <div id="ph-scale-container"></div>
+    </div>
+  </div>
+  <div class="tab-panel" id="acids-quiz"><div id="qc-acids"></div></div>
+  <div class="tab-panel" id="acids-checklist"><div class="card"><ul class="cl" id="cl-acids"></ul></div></div>
+</div>
+
+<!-- ═══════════ METALS ═══════════ -->
+<div class="module" id="m-metals" data-mod="metals">
+  <div class="mod-banner" style="background:#D4537E">
+    <div class="mod-icon">&#x26CF;</div>
+    <div><div class="mod-title-text">Metals &amp; Reactivity Series</div><div class="mod-sub-text">Reactivity &middot; Extraction &middot; Corrosion &middot; Displacement</div></div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('metals','notes',this)">Notes</button>
+    <button class="tab" onclick="switchTab('metals','series',this)">Reactivity Series</button>
+    <button class="tab" onclick="switchTab('metals','quiz',this)">Quiz</button>
+    <button class="tab" onclick="switchTab('metals','checklist',this)">Checklist</button>
+  </div>
+  <div class="tab-panel active" id="metals-notes">
+    <div class="key-fact">Metals above carbon in the reactivity series must be extracted by electrolysis. Below carbon: reduction with coke (carbon).</div>
+    <div class="cg">
+      <div class="cg-box"><h4>With cold water</h4><p>K, Na, Li — vigorous. Ca — steady. Mg — very slow.</p></div>
+      <div class="cg-box"><h4>With steam</h4><p>Mg, Al, Zn, Fe react with steam → metal oxide + H₂.</p></div>
+      <div class="cg-box"><h4>With dilute acid</h4><p>All metals above H react → salt + H₂. Cu, Ag, Au do not.</p></div>
+      <div class="cg-box"><h4>Displacement</h4><p>More reactive metal displaces less reactive from solution.</p></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Corrosion &amp; Prevention</div>
+      <p style="font-size:13px;color:var(--text2)">Iron rusts only when both <strong>water</strong> and <strong>oxygen</strong> are present simultaneously.</p>
+      <p style="font-size:13px;color:var(--text2);margin-top:.5rem">Prevention methods: painting · galvanising (zinc coat) · tin plating · sacrificial protection (zinc/magnesium anode) · stainless steel alloy.</p>
+    </div>
+  </div>
+  <div class="tab-panel" id="metals-series">
+    <div class="card">
+      <div class="card-title">Click a metal to see its reactions</div>
+      <div id="reactivity-container"></div>
+      <div id="metal-info" style="margin-top:1rem;padding:.75rem 1rem;background:var(--surface2);border-radius:var(--radius);font-size:13px;color:var(--text2);min-height:48px">Select a metal above to see details.</div>
+    </div>
+  </div>
+  <div class="tab-panel" id="metals-quiz"><div id="qc-metals"></div></div>
+  <div class="tab-panel" id="metals-checklist"><div class="card"><ul class="cl" id="cl-metals"></ul></div></div>
+</div>
+
+<!-- ═══════════ ORGANIC ═══════════ -->
+<div class="module" id="m-organic" data-mod="organic">
+  <div class="mod-banner" style="background:#BA7517">
+    <div class="mod-icon">&#x1F9F6;</div>
+    <div><div class="mod-title-text">Organic Chemistry</div><div class="mod-sub-text">Alkanes &middot; Alkenes &middot; Alcohols &middot; Cracking &middot; Polymers</div></div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('organic','notes',this)">Notes</button>
+    <button class="tab" onclick="switchTab('organic','series',this)">Homologous Series</button>
+    <button class="tab" onclick="switchTab('organic','quiz',this)">Quiz</button>
+    <button class="tab" onclick="switchTab('organic','checklist',this)">Checklist</button>
+  </div>
+  <div class="tab-panel active" id="organic-notes">
+    <div class="key-fact">Alkanes: CₙH₂ₙ₊₂ (saturated). Alkenes: CₙH₂ₙ (unsaturated, C=C). Test: decolourise bromine water.</div>
+    <div class="cg">
+      <div class="cg-box"><h4>Combustion</h4><p>Complete → CO₂ + H₂O. Incomplete → CO + soot.</p></div>
+      <div class="cg-box"><h4>Addition (alkenes)</h4><p>Hydrogenation (+H₂). Halogenation (+Br₂/Cl₂). Hydration (+H₂O → alcohol).</p></div>
+      <div class="cg-box"><h4>Substitution (alkanes)</h4><p>+ Cl₂ (UV light) → chloroalkane + HCl.</p></div>
+      <div class="cg-box"><h4>Cracking</h4><p>Long alkane → shorter alkane + alkene. High temp + catalyst.</p></div>
+      <div class="cg-box"><h4>Alcohols –OH</h4><p>Combustion, oxidation → carboxylic acid, dehydration → alkene.</p></div>
+      <div class="cg-box"><h4>Esterification</h4><p>Alcohol + carboxylic acid → ester + water (acid catalyst).</p></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Polymers</div>
+      <div class="tbl-wrap"><table>
+        <tr><th>Polymer</th><th>Monomer</th><th>Bond type</th></tr>
+        <tr><td>Poly(ethene)</td><td>Ethene (CH₂=CH₂)</td><td>Addition</td></tr>
+        <tr><td>Poly(propene)</td><td>Propene (CH₂=CHCH₃)</td><td>Addition</td></tr>
+        <tr><td>Nylon</td><td>Diamine + diacid</td><td>Condensation</td></tr>
+        <tr><td>Polyester (Terylene)</td><td>Diol + diacid</td><td>Condensation</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <div class="tab-panel" id="organic-series">
+    <div class="card">
+      <div class="card-title">First 5 Alkanes — Boiling point increases with chain length</div>
+      <div class="tbl-wrap"><table>
+        <tr><th>Name</th><th>Formula</th><th>Carbons</th><th>Boiling pt</th><th>State (25°C)</th></tr>
+        <tr><td>Methane</td><td>CH₄</td><td>1</td><td>−161 °C</td><td><span class="badge b-amber">Gas</span></td></tr>
+        <tr><td>Ethane</td><td>C₂H₆</td><td>2</td><td>−89 °C</td><td><span class="badge b-amber">Gas</span></td></tr>
+        <tr><td>Propane</td><td>C₃H₈</td><td>3</td><td>−42 °C</td><td><span class="badge b-amber">Gas</span></td></tr>
+        <tr><td>Butane</td><td>C₄H₁₀</td><td>4</td><td>−1 °C</td><td><span class="badge b-amber">Gas</span></td></tr>
+        <tr><td>Pentane</td><td>C₅H₁₂</td><td>5</td><td>36 °C</td><td><span class="badge b-blue">Liquid</span></td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-title">First 3 Alkenes</div>
+      <div class="tbl-wrap"><table>
+        <tr><th>Name</th><th>Formula</th><th>Structural feature</th></tr>
+        <tr><td>Ethene</td><td>C₂H₄</td><td>CH₂=CH₂</td></tr>
+        <tr><td>Propene</td><td>C₃H₆</td><td>CH₂=CH–CH₃</td></tr>
+        <tr><td>Butene</td><td>C₄H₈</td><td>CH₂=CH–CH₂–CH₃</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <div class="tab-panel" id="organic-quiz"><div id="qc-organic"></div></div>
+  <div class="tab-panel" id="organic-checklist"><div class="card"><ul class="cl" id="cl-organic"></ul></div></div>
+</div>
+
+<!-- ═══════════ MOLES ═══════════ -->
+<div class="module" id="m-moles" data-mod="moles">
+  <div class="mod-banner" style="background:#639922">
+    <div class="mod-icon">&#x2696;</div>
+    <div><div class="mod-title-text">Moles &amp; Calculations</div><div class="mod-sub-text">n=m/M &middot; Avogadro &middot; Empirical formula &middot; Gas volumes</div></div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('moles','notes',this)">Notes</button>
+    <button class="tab" onclick="switchTab('moles','calc',this)">Mole Calculator</button>
+    <button class="tab" onclick="switchTab('moles','quiz',this)">Quiz</button>
+    <button class="tab" onclick="switchTab('moles','checklist',this)">Checklist</button>
+  </div>
+  <div class="tab-panel active" id="moles-notes">
+    <div class="key-fact">1 mole = 6.02 × 10²³ particles (Avogadro's number). Moles = mass ÷ molar mass.</div>
+    <div class="cg">
+      <div class="cg-box"><h4>Molar mass (Mᵣ)</h4><p>Sum of all atomic masses in the formula. Units: g/mol.</p></div>
+      <div class="cg-box"><h4>n = m / M</h4><p>Moles = mass (g) ÷ molar mass (g/mol).</p></div>
+      <div class="cg-box"><h4>Gas molar volume</h4><p>1 mole of any gas = 24 dm³ at r.t.p. (room temperature and pressure).</p></div>
+      <div class="cg-box"><h4>Concentration</h4><p>c = n / V. Units: mol/dm³. V must be in dm³.</p></div>
+      <div class="cg-box"><h4>Empirical formula</h4><p>Simplest whole-number ratio of atoms. Find from % by mass.</p></div>
+      <div class="cg-box"><h4>Theoretical yield</h4><p>From mole ratio in balanced equation. % yield = actual/theoretical × 100.</p></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Steps: Finding Empirical Formula from % Composition</div>
+      <ol style="font-size:13px;color:var(--text2);padding-left:1.25rem;line-height:2">
+        <li>Treat % as grams (assume 100 g sample)</li>
+        <li>Divide each mass by its atomic mass → get moles</li>
+        <li>Divide all by the smallest mole value → get ratio</li>
+        <li>Round to nearest whole number (×2 or ×3 if needed)</li>
+      </ol>
+    </div>
+  </div>
+  <div class="tab-panel" id="moles-calc">
+    <div class="card">
+      <div class="card-title">Mole Triangle Calculator</div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:1rem">Enter any two values — the third will be calculated.</p>
+      <div class="calc-grid">
+        <div>
+          <div class="calc-label">Mass (g)</div>
+          <input class="calc-input" id="c-mass" type="number" placeholder="e.g. 4.6" oninput="calcMoles()">
+        </div>
+        <div>
+          <div class="calc-label">Molar mass (g/mol)</div>
+          <input class="calc-input" id="c-mr" type="number" placeholder="e.g. 46" oninput="calcMoles()">
+        </div>
+        <div>
+          <div class="calc-label">Moles (mol)</div>
+          <input class="calc-input" id="c-mol" type="number" placeholder="e.g. 0.1" oninput="calcMoles()">
+        </div>
+      </div>
+      <div class="result-box" id="moles-result">Enter values above</div>
+      <p style="font-size:12px;color:var(--text3);margin-top:.5rem">Formula: n = m ÷ Mᵣ &nbsp;|&nbsp; m = n × Mᵣ &nbsp;|&nbsp; Mᵣ = m ÷ n</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Gas Volume Calculator (r.t.p.)</div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:1rem">1 mole of gas = 24 dm³ at room temperature and pressure.</p>
+      <div class="calc-grid">
+        <div>
+          <div class="calc-label">Moles of gas (mol)</div>
+          <input class="calc-input" id="g-mol" type="number" placeholder="e.g. 0.5" oninput="calcGas()">
+        </div>
+        <div>
+          <div class="calc-label">Volume (dm³)</div>
+          <input class="calc-input" id="g-vol" type="number" placeholder="e.g. 12" oninput="calcGas()">
+        </div>
+        <div style="display:flex;align-items:flex-end">
+          <button class="btn-green" onclick="resetGas()">Reset</button>
+        </div>
+      </div>
+      <div class="result-box" id="gas-result">Enter a value above</div>
+    </div>
+  </div>
+  <div class="tab-panel" id="moles-quiz"><div id="qc-moles"></div></div>
+  <div class="tab-panel" id="moles-checklist"><div class="card"><ul class="cl" id="cl-moles"></ul></div></div>
+</div>
+
+<!-- ═══════════ RATES ═══════════ -->
+<div class="module" id="m-rates" data-mod="rates">
+  <div class="mod-banner" style="background:#E24B4A">
+    <div class="mod-icon">&#x26A1;</div>
+    <div><div class="mod-title-text">Rates of Reaction</div><div class="mod-sub-text">Collision theory &middot; 5 factors &middot; Activation energy &middot; Measuring rate</div></div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('rates','notes',this)">Notes</button>
+    <button class="tab" onclick="switchTab('rates','factors',this)">Factors Explorer</button>
+    <button class="tab" onclick="switchTab('rates','quiz',this)">Quiz</button>
+    <button class="tab" onclick="switchTab('rates','checklist',this)">Checklist</button>
+  </div>
+  <div class="tab-panel active" id="rates-notes">
+    <div class="key-fact">Collision theory: reactions occur when particles collide with sufficient energy (≥ activation energy) and correct orientation.</div>
+    <div class="cg">
+      <div class="cg-box"><h4>Temperature</h4><p>Higher temp → particles move faster → more frequent AND more energetic collisions → faster rate.</p></div>
+      <div class="cg-box"><h4>Concentration</h4><p>Higher concentration → more particles per unit volume → more frequent collisions.</p></div>
+      <div class="cg-box"><h4>Surface area</h4><p>Smaller particles / powder → more surface exposed → more collision sites.</p></div>
+      <div class="cg-box"><h4>Catalyst</h4><p>Provides alternative pathway of lower activation energy. Not consumed.</p></div>
+      <div class="cg-box"><h4>Pressure (gases)</h4><p>Higher pressure → particles closer together → more frequent collisions.</p></div>
+      <div class="cg-box"><h4>Activation energy (Eₐ)</h4><p>Minimum energy needed for a reaction to occur. Catalysts lower Eₐ.</p></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Measuring Rate of Reaction</div>
+      <div class="cg">
+        <div class="cg-box"><h4>Gas produced</h4><p>Collect in gas syringe or inverted measuring cylinder. Measure volume vs. time.</p></div>
+        <div class="cg-box"><h4>Mass loss</h4><p>Place on balance. CO₂ escape reduces mass. Plot mass vs. time.</p></div>
+        <div class="cg-box"><h4>Colour change</h4><p>Colorimetry. Useful for reactions involving coloured species.</p></div>
+        <div class="cg-box"><h4>Precipitation</h4><p>Sulfur from Na₂S₂O₃ + HCl. Time until cross disappears.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="rates-factors">
+    <div class="card">
+      <div class="card-title">Explore how each factor affects rate</div>
+      <div id="factors-btns" style="margin-bottom:1rem"></div>
+      <div id="factors-detail" style="background:var(--surface2);border-radius:var(--radius);padding:1rem;font-size:14px;color:var(--text2);min-height:80px">Select a factor above.</div>
+    </div>
+  </div>
+  <div class="tab-panel" id="rates-quiz"><div id="qc-rates"></div></div>
+  <div class="tab-panel" id="rates-checklist"><div class="card"><ul class="cl" id="cl-rates"></ul></div></div>
+</div>
+
+<!-- ═══════════ ELECTROCHEMISTRY ═══════════ -->
+<div class="module" id="m-electro" data-mod="electro">
+  <div class="mod-banner" style="background:#085041">
+    <div class="mod-icon">&#x26A1;</div>
+    <div><div class="mod-title-text">Electrochemistry</div><div class="mod-sub-text">Electrolysis &middot; Electrode reactions &middot; Industrial uses &middot; Electroplating</div></div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('electro','notes',this)">Notes</button>
+    <button class="tab" onclick="switchTab('electro','products',this)">Product Predictor</button>
+    <button class="tab" onclick="switchTab('electro','quiz',this)">Quiz</button>
+    <button class="tab" onclick="switchTab('electro','checklist',this)">Checklist</button>
+  </div>
+  <div class="tab-panel active" id="electro-notes">
+    <div class="key-fact">Electrolysis uses electrical energy to decompose an ionic compound. Cations (+) go to cathode (−). Anions (−) go to anode (+).</div>
+    <div class="elec-grid">
+      <div class="elec-box">
+        <div class="electrode">⊖</div>
+        <h4>Cathode (negative)</h4>
+        <p>Cations (+ ions) attracted. Reduction occurs (gain electrons). Metal deposited or H₂ gas released.</p>
+      </div>
+      <div class="elec-box">
+        <div class="electrode">⊕</div>
+        <h4>Anode (positive)</h4>
+        <p>Anions (− ions) attracted. Oxidation occurs (lose electrons). O₂, Cl₂ released or metal dissolves.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Discharge order — dilute aqueous solutions</div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:.75rem">When multiple ions are present, only certain ones are discharged preferentially.</p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Electrode</th><th>Ions present</th><th>Product</th><th>Rule</th></tr>
+        <tr><td>Cathode</td><td>Metal ion vs H⁺</td><td>Metal (if high in series) or H₂</td><td>Less reactive metal deposited preferentially</td></tr>
+        <tr><td>Anode</td><td>Cl⁻ vs OH⁻</td><td>Cl₂ (concentrated) or O₂ (dilute)</td><td>Cl⁻ discharged if concentrated; OH⁻ (O₂) if dilute</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Industrial applications</div>
+      <div class="cg">
+        <div class="cg-box"><h4>Al extraction</h4><p>Electrolysis of molten Al₂O₃ (bauxite) dissolved in cryolite. Cathode: Al. Anode: O₂ (burns carbon electrodes).</p></div>
+        <div class="cg-box"><h4>Chlor-alkali</h4><p>Electrolysis of brine (NaCl aq). Products: Cl₂ (anode), H₂ (cathode), NaOH (solution).</p></div>
+        <div class="cg-box"><h4>Copper refining</h4><p>Impure Cu anode dissolves. Pure Cu deposits on cathode. Impurities fall as anode sludge.</p></div>
+        <div class="cg-box"><h4>Electroplating</h4><p>Object = cathode. Plating metal = anode. Electrolyte contains plating metal ions.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="electro-products">
+    <div class="card">
+      <div class="card-title">Predict electrolysis products</div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:.75rem">Select the electrolyte and conditions:</p>
+      <div id="elec-btns"></div>
+      <div id="elec-result" style="margin-top:1rem;background:var(--surface2);border-radius:var(--radius);padding:1rem;font-size:14px;min-height:80px;color:var(--text2)">Select an electrolyte above.</div>
+    </div>
+  </div>
+  <div class="tab-panel" id="electro-quiz"><div id="qc-electro"></div></div>
+  <div class="tab-panel" id="electro-checklist"><div class="card"><ul class="cl" id="cl-electro"></ul></div></div>
+</div>
+
+<!-- ═══════════ PAST PAPERS ═══════════ -->
+<div class="module" id="m-pastpaper" data-mod="pastpaper">
+  <div class="mod-banner" style="background:#534AB7">
+    <div class="mod-icon">&#x1F4DD;</div>
+    <div><div class="mod-title-text">IGCSE-style Past Paper Questions</div><div class="mod-sub-text">Exam-format questions with full mark schemes &mdash; filter by topic</div></div>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem" id="pp-filter-btns"></div>
+  <div id="pp-questions"></div>
+</div>
+
+<!-- ═══════════ REVISION SCHEDULE ═══════════ -->
+<div class="module" id="m-schedule" data-mod="schedule">
+  <div class="mod-banner" style="background:#D4537E">
+    <div class="mod-icon">&#x1F4C5;</div>
+    <div><div class="mod-title-text">1-Week Intensive &mdash; Paper 4 Countdown</div><div class="mod-sub-text">Paper 4 (Alternative to Practical) &middot; 7 days &middot; Click any day to expand</div></div>
+  </div>
+  <div class="key-fact pink" style="margin-bottom:1.5rem;border-left:3px solid #D4537E">
+    <strong>Paper 4 focus:</strong> Practical skills — planning experiments, identifying variables, drawing results tables, plotting graphs, identifying errors, suggesting improvements, and interpreting data. Every session ends with a timed Paper 4 question.
+  </div>
+  <div id="schedule-container"></div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// ─── MODULE COLOURS ──────────────────────────────────────────────────────────
+const MODULE_COLORS = {
+  atomic:'#1D9E75', bonding:'#7F77DD', reactions:'#D85A30',
+  acids:'#378ADD', metals:'#D4537E', organic:'#BA7517',
+  moles:'#639922', rates:'#E24B4A', electro:'#085041',
+  pastpaper:'#534AB7', schedule:'#D4537E'
+};
+
+// ─── DATA ────────────────────────────────────────────────────────────────────
+const quizData = {
+  atomic:[
+    {q:"Carbon-12 has 6 protons. How many neutrons?",opts:["4","6","8","12"],ans:1,exp:"Mass number (12) − protons (6) = 6 neutrons."},
+    {q:"Which particle determines an element's identity?",opts:["Neutron","Electron","Proton","All equally"],ans:2,exp:"The proton number (atomic number) defines the element."},
+    {q:"Chlorine-35 and Chlorine-37 are:",opts:["Allotropes","Isotopes","Ions","Isomers"],ans:1,exp:"Same proton number, different neutron numbers = isotopes."},
+    {q:"Electron configuration of Na (Z=11):",opts:["2,9","2,8,1","3,8","2,8,3"],ans:1,exp:"Fill: 2 in 1st shell, 8 in 2nd, 1 in 3rd."},
+    {q:"Down Group I, reactivity:",opts:["Decreases","Stays same","Increases","Unpredictable"],ans:2,exp:"Outer electron is further from nucleus → lost more easily → more reactive."}
+  ],
+  bonding:[
+    {q:"Which bonding involves electron transfer?",opts:["Covalent","Metallic","Ionic","Dative"],ans:2,exp:"Ionic bonding: metal transfers electrons to non-metal."},
+    {q:"H₂O has which bond type?",opts:["Ionic","Metallic","Covalent","None"],ans:2,exp:"H and O are both non-metals → covalent bonding."},
+    {q:"Highest melting point structure?",opts:["Simple molecular","Giant ionic","Giant covalent (diamond)","Metallic (sodium)"],ans:2,exp:"Diamond has strong covalent bonds throughout its giant structure."},
+    {q:"Metallic bonding: free electrons are called:",opts:["Ionic","Covalent","Delocalised","Polar"],ans:2,exp:"Electrons in metals are delocalised — free to move through the lattice."},
+    {q:"Which does NOT conduct electricity in any state?",opts:["NaCl","Copper","Diamond","Iron"],ans:2,exp:"Diamond has no free/delocalised electrons or ions — always a non-conductor."}
+  ],
+  reactions:[
+    {q:"OIL RIG means:",opts:["Oxidation Is Loss, Reduction Is Gain","Only In Labs, Reactions Ignite Gases","Oxygen Increases Loudly, Reduces Ion Groups","None of these"],ans:0,exp:"OIL RIG is a memory aid for electron transfer in redox reactions."},
+    {q:"Which is exothermic?",opts:["Thermal decomposition","Photosynthesis","Combustion","Electrolysis"],ans:2,exp:"Combustion releases heat energy — temperature of surroundings rises."},
+    {q:"Balanced: H₂ + O₂ → H₂O?",opts:["H₂ + O₂ → H₂O","2H₂ + O₂ → 2H₂O","H + O → H₂O","2H + O₂ → H₂O"],ans:1,exp:"2H₂ + O₂ → 2H₂O: 4H and 2O on each side. Balanced."},
+    {q:"State symbol for a dissolved substance:",opts:["(s)","(l)","(g)","(aq)"],ans:3,exp:"(aq) = aqueous — dissolved in water."},
+    {q:"A catalyst:",opts:["Is consumed in the reaction","Increases activation energy","Provides a lower-energy pathway","Only works at high temperatures"],ans:2,exp:"A catalyst offers an alternative reaction pathway with lower activation energy."}
+  ],
+  acids:[
+    {q:"pH of neutral solution:",opts:["0","7","14","1"],ans:1,exp:"Neutral solutions (like pure water) have pH 7."},
+    {q:"Acid + carbonate →",opts:["Salt + water","Salt + water + CO₂","Salt + H₂","Salt only"],ans:1,exp:"Acid reacts with carbonate to give salt, water, and CO₂ gas."},
+    {q:"Strong acid — fully dissociates?",opts:["Ethanoic acid","Citric acid","Hydrochloric acid","Carbonic acid"],ans:2,exp:"HCl is a strong acid — it fully ionises in aqueous solution."},
+    {q:"NaOH is classified as:",opts:["Acid","Salt","Alkali","Neutral"],ans:2,exp:"NaOH is a soluble base, so it is an alkali with pH > 7."},
+    {q:"Insoluble salt is made by:",opts:["Titration","Precipitation","Adding excess acid","Electrolysis"],ans:1,exp:"Precipitation: mix two solutions whose ions form an insoluble product."}
+  ],
+  metals:[
+    {q:"Most reactive metal:",opts:["Iron","Zinc","Potassium","Copper"],ans:2,exp:"Potassium sits at the top of the reactivity series."},
+    {q:"Aluminium is extracted by:",opts:["Reduction with carbon","Electrolysis","Heating alone","Displacement"],ans:1,exp:"Al is above carbon → electrolysis of molten Al₂O₃ is needed."},
+    {q:"Iron rusts when:",opts:["Oxygen only","Water only","Oxygen AND water","Heat and acid"],ans:2,exp:"Rusting (formation of hydrated iron oxide) needs both O₂ and H₂O."},
+    {q:"Fe in CuSO₄ solution. What happens?",opts:["No reaction","Blue colour fades, copper deposits","H₂ released only","Iron dissolves only"],ans:1,exp:"Fe is more reactive than Cu → displaces it. Blue fades, red Cu forms."},
+    {q:"Galvanising protects iron by:",opts:["Painting it red","Coating with zinc","Plating with gold","Using carbon electrodes"],ans:1,exp:"Zinc coats the iron AND acts as a sacrificial anode if scratched."}
+  ],
+  organic:[
+    {q:"General formula of alkenes:",opts:["CₙH₂ₙ₊₂","CₙH₂ₙ","CₙH₂ₙ₋₂","CₙHₙ"],ans:1,exp:"Alkenes: CₙH₂ₙ. The double bond removes 2H compared to the alkane."},
+    {q:"Test for C=C double bond:",opts:["Limewater","Bromine water","Litmus solution","Benedict's solution"],ans:1,exp:"Bromine water is decolourised (orange → colourless) by alkenes."},
+    {q:"Alkenes undergo addition because:",opts:["They are saturated","They contain a double bond","They are large molecules","They react with bases"],ans:1,exp:"The C=C double bond can open up to add atoms across it."},
+    {q:"Cracking produces:",opts:["Only shorter alkanes","Shorter alkanes + alkenes","Water + CO₂","Alcohols only"],ans:1,exp:"Cracking: long-chain alkane → shorter alkane + alkene."},
+    {q:"Poly(ethene) is made from:",opts:["Ethane","Ethanol","Ethene","Ethanoic acid"],ans:2,exp:"Poly(ethene) = addition polymer of ethene (CH₂=CH₂) monomers."}
+  ],
+  moles:[
+    {q:"How many moles in 4 g of He (Ar=4)?",opts:["0.5","1","2","4"],ans:1,exp:"n = m/M = 4/4 = 1 mol."},
+    {q:"Molar volume of a gas at r.t.p.:",opts:["22.4 dm³","24 dm³","1 dm³","12 dm³"],ans:1,exp:"At r.t.p. (room temperature and pressure), 1 mol of any gas = 24 dm³."},
+    {q:"Empirical formula shows:",opts:["Actual number of atoms","Simplest whole-number ratio of atoms","3D structure","Structural formula"],ans:1,exp:"Empirical formula = simplest whole-number ratio of each element."},
+    {q:"Concentration units are:",opts:["g/dm³ only","mol/dm³","mol/cm³","kg/L"],ans:1,exp:"Molar concentration: mol/dm³ (also written mol L⁻¹)."},
+    {q:"Avogadro's number is approximately:",opts:["6.02 × 10²³","6.02 × 10¹²","3.01 × 10²³","1.66 × 10⁻²⁴"],ans:0,exp:"Lₐ = 6.02 × 10²³ mol⁻¹ — the number of particles in 1 mole."}
+  ],
+  rates:[
+    {q:"Rate = product formed ÷ ?",opts:["Volume","Time","Temperature","Concentration"],ans:1,exp:"Rate = amount of product formed (or reactant used) per unit time."},
+    {q:"Increasing temperature increases rate because:",opts:["More particles exist","Particles move faster AND collide with more energy","Activation energy increases","Less catalyst is needed"],ans:1,exp:"Higher temperature → more energetic particles → more frequent successful collisions."},
+    {q:"A catalyst:",opts:["Provides more reactant","Lowers activation energy","Raises activation energy","Is consumed in the reaction"],ans:1,exp:"A catalyst provides an alternative pathway with lower activation energy."},
+    {q:"Marble chips in HCl: which increases rate most?",opts:["Larger chips","Cooling the acid","Powdering the marble","Using less acid"],ans:2,exp:"Powder = greater surface area = more collision sites = faster rate."},
+    {q:"In the 'disappearing cross' experiment, what is measured?",opts:["Volume of gas","Change in mass","Time for cross to disappear","Colour of solution"],ans:2,exp:"Na₂S₂O₃ + HCl produces sulfur precipitate — time until it obscures the cross is measured."}
+  ],
+  electro:[
+    {q:"In electrolysis, cations move to:",opts:["Anode (+)","Cathode (−)","Both electrodes","Neither"],ans:1,exp:"Cations (positive ions) are attracted to the cathode (negative electrode)."},
+    {q:"Reaction at cathode is:",opts:["Oxidation","Reduction","Neither","Both"],ans:1,exp:"Cathode: reduction (ions gain electrons). Anode: oxidation (ions lose electrons)."},
+    {q:"Electrolysis of brine produces at anode:",opts:["H₂","O₂","Cl₂","Na"],ans:2,exp:"Cl⁻ ions are discharged at anode → Cl₂ gas (if concentrated brine)."},
+    {q:"Aluminium is extracted from:",opts:["Bauxite by reduction with C","Molten Al₂O₃ by electrolysis","Al ore by heating alone","Displacement by iron"],ans:1,exp:"Al is above carbon — electrolysis of molten Al₂O₃ (in cryolite) is needed."},
+    {q:"In electroplating, the object to be plated is the:",opts:["Anode","Cathode","Electrolyte","Power supply"],ans:1,exp:"Object = cathode. Metal ions are deposited onto it by reduction."}
+  ]
+};
+
+const checklists = {
+  atomic:["State mass and charge of proton, neutron, electron","Calculate protons, neutrons, electrons from notation","Define isotopes and give examples","Write electron configurations up to Z=20","Explain trends across a period and down a group","Link group number to outer electrons and period to shells"],
+  bonding:["Describe ionic bonding with electron transfer","Draw dot-and-cross diagrams for covalent molecules","Describe metallic bonding","Predict bond type from elements","Compare properties of ionic, covalent, metallic","Explain giant ionic and giant covalent structures","Explain graphite's conductivity"],
+  reactions:["Identify synthesis, decomposition, displacement, redox","Balance equations using atom counting","Use state symbols correctly","Define exothermic/endothermic with ΔH signs","State collision theory and factors affecting rate","Apply OIL RIG to half equations","Explain role of a catalyst"],
+  acids:["Define acid and base (Brønsted-Lowry)","Explain pH scale 0–14","Distinguish strong vs weak acids/bases","Write ionic equations for neutralisation","Describe all three salt preparation methods","List reactions of acids with metals, carbonates, oxides","Identify indicators and their colour changes"],
+  metals:["Recall the reactivity series K to Au","Predict metal reactions with water and acids","Explain displacement with equations","State extraction methods linked to reactivity","Describe rusting conditions and prevention","Explain sacrificial protection","Describe electrolytic extraction of aluminium"],
+  organic:["Identify alkane/alkene from formula","Name first 5 alkanes and 3 alkenes","Describe complete and incomplete combustion","Explain addition reactions of alkenes","Perform and interpret bromine water test","Describe substitution of alkanes (UV + Cl₂)","Explain cracking and its purpose","Describe alcohols and carboxylic acids","Describe addition and condensation polymerisation"],
+  moles:["Define a mole and state Avogadro's number","Calculate moles using n = m/M","Use molar volume (24 dm³/mol at r.t.p.)","Calculate concentration in mol/dm³","Determine empirical formula from % composition","Calculate theoretical yield and % yield","Use stoichiometry for reacting mass calculations"],
+  rates:["Define rate of reaction","Apply collision theory to all 5 factors","Explain how temperature affects collision frequency and energy","Describe 4 experimental methods for measuring rate","Explain how a catalyst lowers activation energy","Interpret rate graphs (gradient = rate)","Describe the disappearing cross experiment"],
+  electro:["State movement of ions to electrodes","Distinguish cathode (reduction) and anode (oxidation)","Predict products at each electrode","Explain discharge order for competing ions","Describe electrolysis of brine (chlor-alkali)","Describe aluminium extraction (Hall-Héroult)","Describe copper purification by electrolysis","Explain electroplating with a practical example"]
+};
+
+const balanceEqs = [
+  {u:"Mg + O₂ → MgO", b:"2Mg + O₂ → 2MgO", h:"Count O: right side needs 2 MgO (2 O atoms), so 2 Mg needed on left."},
+  {u:"Fe + HCl → FeCl₂ + H₂", b:"Fe + 2HCl → FeCl₂ + H₂", h:"FeCl₂ needs 2 Cl atoms → 2 HCl on left."},
+  {u:"Al + Cl₂ → AlCl₃", b:"2Al + 3Cl₂ → 2AlCl₃", h:"LCM(3,2)=6 Cl → 2 AlCl₃ and 3 Cl₂; then 2 Al on left."},
+  {u:"C₃H₈ + O₂ → CO₂ + H₂O", b:"C₃H₈ + 5O₂ → 3CO₂ + 4H₂O", h:"3C→3CO₂; 8H→4H₂O; O right: 6+4=10 → 5O₂ left."},
+  {u:"Na + H₂O → NaOH + H₂", b:"2Na + 2H₂O → 2NaOH + H₂", h:"H₂ on right needs 2H; start right side: 2NaOH + H₂ → 4H on right → 2H₂O on left → 2Na."},
+  {u:"Fe₂O₃ + CO → Fe + CO₂", b:"Fe₂O₃ + 3CO → 2Fe + 3CO₂", h:"2 Fe on left → 2 Fe right. 3 O from Fe₂O₃ → 3 CO and 3 CO₂."}
+];
+
+const reactivityData = [
+  {n:"K",full:"Potassium (K)",color:"#DC2626",detail:"Reacts explosively with cold water: 2K + 2H₂O → 2KOH + H₂. Burns with lilac flame. Stored in oil."},
+  {n:"Na",full:"Sodium (Na)",color:"#DC2626",detail:"Reacts vigorously with cold water: 2Na + 2H₂O → 2NaOH + H₂. Floats, fizzes, melts into a ball."},
+  {n:"Ca",full:"Calcium (Ca)",color:"#EA580C",detail:"Reacts steadily with cold water: Ca + 2H₂O → Ca(OH)₂ + H₂. White precipitate of Ca(OH)₂ forms."},
+  {n:"Mg",full:"Magnesium (Mg)",color:"#D97706",detail:"Reacts with steam: Mg + H₂O → MgO + H₂. Burns brilliantly white in air."},
+  {n:"Al",full:"Aluminium (Al)",color:"#D97706",detail:"Normally unreactive due to protective oxide layer. Reacts with steam if oxide removed."},
+  {n:"Zn",full:"Zinc (Zn)",color:"#16A34A",detail:"Reacts with steam and dilute acids. Extracted by reduction with carbon."},
+  {n:"Fe",full:"Iron (Fe)",color:"#16A34A",detail:"Reacts with steam only. Rusts in O₂ + H₂O. Extracted in blast furnace (carbon reduction)."},
+  {n:"Pb",full:"Lead (Pb)",color:"#0891B2",detail:"Reacts slowly with dilute acids only. Extracted by reduction with carbon."},
+  {n:"H",full:"(Hydrogen)",color:"#6D28D9",detail:"Reference point. Metals above displace H₂ from dilute acids. Not a metal."},
+  {n:"Cu",full:"Copper (Cu)",color:"#2563EB",detail:"Does NOT react with water or dilute acids. Extracted by electrolysis or reduction."},
+  {n:"Ag",full:"Silver (Ag)",color:"#2563EB",detail:"Very unreactive. Found native (uncombined) in earth's crust."},
+  {n:"Au",full:"Gold (Au)",color:"#2563EB",detail:"Most unreactive common metal. Found native. Used in jewellery and electronics."}
+];
+
+const phData = [
+  {ph:0,lbl:"Battery acid (H₂SO₄)",c:"#DC2626"},{ph:1,lbl:"Hydrochloric acid",c:"#EA580C"},
+  {ph:2,lbl:"Lemon juice",c:"#D97706"},{ph:3,lbl:"Vinegar",c:"#B45309"},
+  {ph:4,lbl:"Tomato juice",c:"#92400E"},{ph:5,lbl:"Coffee",c:"#4D7C0F"},
+  {ph:6,lbl:"Urine / milk",c:"#3F6212"},{ph:7,lbl:"Pure water (neutral)",c:"#0F766E"},
+  {ph:8,lbl:"Seawater",c:"#0E7490"},{ph:9,lbl:"Baking soda",c:"#0369A1"},
+  {ph:10,lbl:"Milk of magnesia",c:"#1D4ED8"},{ph:11,lbl:"Ammonia solution",c:"#2563EB"},
+  {ph:12,lbl:"Washing soda",c:"#4338CA"},{ph:13,lbl:"Bleach",c:"#6D28D9"},
+  {ph:14,lbl:"NaOH solution",c:"#581C87"}
+];
+
+const bondDetails = {
+  ionic:"<strong>Ionic bonding</strong> — Metal transfers electrons to non-metal. Electrostatic attraction between oppositely charged ions forms a giant ionic lattice. High MP, conducts when molten or aqueous.",
+  covalent:"<strong>Covalent bonding</strong> — Non-metals share electron pairs. Simple molecular structures have low MP (weak intermolecular forces). Giant covalent (e.g. SiO₂) has very high MP. Generally non-conductors.",
+  metallic:"<strong>Metallic bonding</strong> — Positive metal ions held together by a sea of delocalised electrons. Good conductors of heat and electricity. Malleable and ductile. High MP.",
+  giant:"<strong>Giant covalent structure</strong> — Strong covalent bonds in all directions. Diamond: hardest natural substance, very high MP, non-conductor. Graphite: conductor (one delocalised e⁻ per C), lubricant. SiO₂: non-conductor, very high MP."
+};
+
+const electrolytes = [
+  {lbl:"Molten NaCl",cathode:"Na metal deposited",anode:"Cl₂ gas released",note:"Simple case — only Na⁺ and Cl⁻ ions present."},
+  {lbl:"NaCl(aq) dilute",cathode:"H₂ gas (H⁺ discharged)",anode:"O₂ gas (OH⁻ discharged)",note:"Dilute: H⁺ and OH⁻ from water discharged preferentially."},
+  {lbl:"NaCl(aq) concentrated",cathode:"H₂ gas (H⁺ discharged)",anode:"Cl₂ gas (Cl⁻ discharged)",note:"Concentrated brine: Cl⁻ is discharged at anode, not OH⁻."},
+  {lbl:"CuSO₄(aq) inert electrodes",cathode:"Cu deposited (Cu²⁺ reduced)",anode:"O₂ released",note:"Cu²⁺ ions preferentially discharged over H⁺."},
+  {lbl:"CuSO₄(aq) copper electrodes",cathode:"Cu deposited",anode:"Cu dissolves (anode loses mass)",note:"Used in copper purification — anode dissolves, cathode grows."},
+  {lbl:"Molten Al₂O₃",cathode:"Liquid Al forms",anode:"O₂ released (burns carbon anode)",note:"Industrial Hall-Héroult process. Cryolite lowers melting point."}
+];
+
+const factorsData = [
+  {f:"Temperature",color:"#DC2626",detail:"Increasing temperature gives particles more kinetic energy. They move faster → collide more frequently AND with more energy. More collisions exceed the activation energy → faster rate. A 10°C rise roughly doubles the rate."},
+  {f:"Concentration",color:"#2563EB",detail:"Higher concentration of dissolved reactants means more particles per cm³. Particles are closer together → more frequent collisions → faster rate. Doubling concentration often doubles rate (for simple reactions)."},
+  {f:"Surface area",color:"#16A34A",detail:"Breaking a solid into smaller pieces exposes more surface. More surface = more collision sites. Powder reacts much faster than lumps. Same total mass, same amount of substance — but faster reaction."},
+  {f:"Catalyst",color:"#6D28D9",detail:"A catalyst provides an alternative reaction pathway with a lower activation energy. More particles have enough energy to react → faster rate. Catalyst is not consumed. Enzymes are biological catalysts."},
+  {f:"Pressure (gases)",color:"#D97706",detail:"Increasing pressure reduces the volume → gas particles are more concentrated → more frequent collisions → faster rate. Equivalent to increasing concentration for gases."}
+];
+
+const pastPaperQs = [
+  {topic:"Atomic Structure",marks:3,type:"short",q:"Magnesium has the symbol ²⁴Mg. (a) State the number of protons in one atom of magnesium. (b) State the number of neutrons in one atom of magnesium. (c) Write the electron configuration of magnesium.",ms:"(a) 12 [1]. (b) 24 − 12 = 12 [1]. (c) 2, 8, 2 [1]."},
+  {topic:"Atomic Structure",marks:4,type:"short",q:"Chlorine has two isotopes: ³⁵Cl (75%) and ³⁷Cl (25%). (a) Define the term isotope. (b) Calculate the relative atomic mass (Aᵣ) of chlorine. Show your working.",ms:"(a) Atoms of the same element with the same number of protons but different numbers of neutrons [2]. (b) Aᵣ = (75 × 35 + 25 × 37) / 100 = (2625 + 925) / 100 = 35.5 [2]."},
+  {topic:"Bonding",marks:4,type:"short",q:"Sodium chloride (NaCl) and hydrogen chloride (HCl) both contain chlorine. (a) State the type of bonding in NaCl. (b) State the type of bonding in HCl. (c) Explain why NaCl has a much higher melting point than HCl.",ms:"(a) Ionic [1]. (b) Covalent [1]. (c) NaCl has a giant ionic lattice with strong electrostatic forces between oppositely charged ions — requires a lot of energy to break [1]. HCl is a simple covalent molecule with weak intermolecular forces — low energy needed to separate molecules [1]."},
+  {topic:"Bonding",marks:3,type:"short",q:"Describe metallic bonding. Include reference to the structure and the particles present.",ms:"Positive metal ions [1] in a lattice surrounded by a sea of delocalised (free-moving) electrons [1]. Electrostatic attraction between positive ions and negative electrons holds the structure together [1]."},
+  {topic:"Chemical Reactions",marks:5,type:"extended",q:"Magnesium reacts with oxygen: 2Mg(s) + O₂(g) → 2MgO(s). (a) Balance the equation (already done — confirm it is balanced and state why). (b) Identify the substance oxidised. (c) This reaction is exothermic. Draw and label an energy profile diagram for an exothermic reaction. (d) State two observations you would make when magnesium burns in air.",ms:"(a) Balanced: 2 Mg, 1 O₂, 2 MgO — 2 Mg and 2 O atoms each side [1]. (b) Mg is oxidised (gains O / loses electrons) [1]. (c) Diagram: reactants at higher energy than products; energy released = ΔH (negative); activation energy shown [2]. (d) Bright/dazzling white light AND white solid/powder (MgO) formed [1 each, max 1]."},
+  {topic:"Acids & Bases",marks:4,type:"short",q:"A student adds excess copper(II) carbonate to dilute sulfuric acid. (a) Write a word equation for this reaction. (b) Write a balanced symbol equation with state symbols. (c) Describe how the student would obtain pure dry crystals of copper(II) sulfate from the reaction mixture.",ms:"(a) Copper(II) carbonate + sulfuric acid → copper(II) sulfate + water + carbon dioxide [1]. (b) CuCO₃(s) + H₂SO₄(aq) → CuSO₄(aq) + H₂O(l) + CO₂(g) [2]. (c) Filter (to remove excess CuCO₃) → evaporate filtrate until crystals appear → allow to cool → filter crystals → dry at low temperature [1]."},
+  {topic:"Acids & Bases",marks:3,type:"short",q:"Explain the difference between a strong acid and a weak acid. Include reference to degree of dissociation.",ms:"Strong acid (e.g. HCl): fully/completely dissociates in aqueous solution — all molecules ionise [1]. Weak acid (e.g. CH₃COOH): partially dissociates — only a small proportion of molecules ionise [1]. At the same concentration, strong acid has lower pH / higher H⁺ concentration [1]."},
+  {topic:"Metals",marks:5,type:"extended",q:"Iron is extracted in the blast furnace from iron ore (Fe₂O₃) using coke and limestone. (a) Write an equation for the reduction of Fe₂O₃ by carbon monoxide. (b) Explain why iron requires extraction while gold is found native. (c) Describe how iron is protected from rusting by galvanising. Include how it provides protection even when scratched.",ms:"(a) Fe₂O₃ + 3CO → 2Fe + 3CO₂ [2]. (b) Iron is more reactive — bonds strongly with oxygen/sulfur in ores and must be chemically reduced [1]. Gold is very unreactive — does not combine with other elements naturally [1]. (c) Iron coated with zinc layer [1]. If zinc scratched, zinc still acts as sacrificial anode — more reactive so it oxidises preferentially, protecting Fe [1]."},
+  {topic:"Organic Chemistry",marks:4,type:"short",q:"Ethene (C₂H₄) undergoes an addition reaction with bromine (Br₂). (a) Write a balanced equation for this reaction. (b) Name the product. (c) State what is observed when ethene is bubbled through bromine water. (d) Explain why ethane does NOT decolourise bromine water.",ms:"(a) C₂H₄ + Br₂ → C₂H₄Br₂ [1]. (b) 1,2-dibromoethane [1]. (c) Orange/brown bromine water is decolourised (turns colourless) [1]. (d) Ethane is saturated (no C=C double bond) — cannot undergo addition reactions [1]."},
+  {topic:"Moles",marks:4,type:"short",q:"Calculate the mass of calcium carbonate (CaCO₃) needed to produce 4.4 g of carbon dioxide. CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂. [Aᵣ: Ca=40, C=12, O=16]",ms:"Mᵣ(CO₂) = 44 g/mol [1]. Moles of CO₂ = 4.4 / 44 = 0.1 mol [1]. From equation: 1 mol CaCO₃ : 1 mol CO₂ → 0.1 mol CaCO₃ needed [1]. Mass = 0.1 × 100 = 10 g [1]."},
+  {topic:"Moles",marks:3,type:"short",q:"A compound contains 40% C, 6.7% H, and 53.3% O by mass. Determine the empirical formula. [Aᵣ: C=12, H=1, O=16]",ms:"Divide by Aᵣ: C: 40/12=3.33; H: 6.7/1=6.7; O: 53.3/16=3.33 [1]. Divide by smallest (3.33): C:1, H:2, O:1 [1]. Empirical formula: CH₂O [1]."},
+  {topic:"Rates of Reaction",marks:4,type:"short",q:"Marble chips (CaCO₃) react with hydrochloric acid. A student investigates the effect of surface area on the rate. (a) Write a balanced equation for this reaction. (b) State the independent variable. (c) State TWO variables that must be controlled. (d) Describe how the rate could be measured.",ms:"(a) CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g) [1]. (b) Size of marble chips / surface area [1]. (c) Any two of: volume and concentration of HCl, mass of CaCO₃, temperature [1 each, max 1]. (d) Measure volume of CO₂ collected in gas syringe (or loss in mass on balance) at regular time intervals [1]."},
+  {topic:"Rates of Reaction",marks:3,type:"short",q:"Explain, using collision theory, how increasing temperature increases the rate of reaction.",ms:"Higher temperature → particles have greater kinetic energy [1] → particles move faster / collide more frequently [1] → more collisions have energy ≥ activation energy → more successful collisions per second → faster rate [1]."},
+  {topic:"Electrochemistry",marks:5,type:"extended",q:"Electrolysis of copper(II) sulfate solution is carried out using copper electrodes. (a) State what is observed at the cathode and anode. (b) Write the half-equation for the reaction at the cathode. (c) Explain why this process is used to purify copper. (d) State one commercial use of pure copper that requires high purity.",ms:"(a) Cathode: pink/red copper metal deposited — cathode gains mass [1]. Anode: copper anode loses mass (dissolves into solution) [1]. (b) Cu²⁺ + 2e⁻ → Cu [1]. (c) Impure copper anode dissolves; only pure Cu deposits on cathode; impurities fall to bottom as anode sludge [1]. (d) Electrical wiring/cables (requires high conductivity — impurities reduce conductivity) [1]."},
+  {topic:"Electrochemistry",marks:4,type:"short",q:"Aluminium is manufactured by the electrolysis of molten aluminium oxide (Al₂O₃) dissolved in cryolite. (a) Why is Al₂O₃ dissolved in cryolite rather than electrolysed alone? (b) State the product at: (i) cathode (ii) anode. (c) Why must the carbon anodes be regularly replaced?",ms:"(a) Cryolite lowers the melting point of Al₂O₃ from ~2000°C to ~950°C — reduces energy costs [1]. (b)(i) Liquid aluminium [1]. (ii) Oxygen gas [1]. (c) O₂ produced at anode reacts with hot carbon → CO₂ gas; anodes burn away/corrode [1]."}
+];
+
+const scheduleData = [
+  {week:1,title:"Day 1 — Planning Experiments",color:"#1D9E75",badge:"Day 1",days:[
+    {d:"Morning",t:"Paper 4 skill: identifying independent, dependent, and controlled variables. Practise with 3 different experiments.",type:"Notes"},
+    {d:"Mid-AM",t:"Write a full experimental plan for rates of reaction (marble chips + HCl). Include: hypothesis, variables, method, safety.",type:"Practice"},
+    {d:"Afternoon",t:"Paper 4 skill: designing results tables — correct headings, units in headings not cells, enough rows.",type:"Notes"},
+    {d:"Mid-PM",t:"Draw results tables for: (1) rates experiment (2) titration (3) electrolysis. Use ruler, pencil.",type:"Practice"},
+    {d:"Evening",t:"Attempt 1 timed Paper 4 planning question (20 min). Mark against mark scheme. Note every mark you missed.",type:"Exam Practice"}
+  ]},
+  {week:2,title:"Day 2 — Graphs and Data",color:"#7F77DD",badge:"Day 2",days:[
+    {d:"Morning",t:"Paper 4 skill: plotting graphs — sharp pencil, axes labelled with units, sensible scale, smooth best-fit line or curve.",type:"Notes"},
+    {d:"Mid-AM",t:"Plot 3 practice graphs: gas volume vs time, temperature vs concentration, mass loss vs time. Identify anomalous results.",type:"Practice"},
+    {d:"Afternoon",t:"Paper 4 skill: calculating gradient (tangent for curves), reading intercepts, identifying trends from graphs.",type:"Calculations"},
+    {d:"Mid-PM",t:"Read and interpret 3 graphs from past Paper 4 questions. Write a conclusion sentence for each: trend + reason.",type:"Practice"},
+    {d:"Evening",t:"Attempt 1 timed Paper 4 graph question (20 min). Mark and review every error carefully.",type:"Exam Practice"}
+  ]},
+  {week:3,title:"Day 3 — Errors and Improvements",color:"#D85A30",badge:"Day 3",days:[
+    {d:"Morning",t:"Paper 4 skill: sources of error — systematic vs random. How to minimise each. Key phrases: 'parallax error', 'zero error', 'heat loss'.",type:"Notes"},
+    {d:"Mid-AM",t:"For 5 named experiments, write 2 sources of error AND 2 improvements for each. Use mark-scheme language.",type:"Practice"},
+    {d:"Afternoon",t:"Paper 4 skill: reliability (repeat readings, concordant titres), accuracy (correct technique), validity (fair test — controlled variables).",type:"Notes"},
+    {d:"Mid-PM",t:"Revisit all 9 module checklists. Identify any topic gaps. Read notes for any red-flag topics.",type:"Review"},
+    {d:"Evening",t:"Attempt 1 timed Paper 4 errors/improvements question (20 min). Mark and highlight missed marking points.",type:"Exam Practice"}
+  ]},
+  {week:4,title:"Day 4 — Practical Techniques by Topic",color:"#378ADD",badge:"Day 4",days:[
+    {d:"Morning",t:"Rates of reaction practical: disappearing cross, gas syringe, mass loss. Know each setup, what you measure, and how to calculate rate.",type:"Notes"},
+    {d:"Mid-AM",t:"Titration practical: burette reading to 2dp, concordant results within 0.10 cm³, calculate mean titre excluding rough.",type:"Notes"},
+    {d:"Afternoon",t:"Electrolysis practical: setting up circuit, measuring mass change of electrodes, calculating current efficiency.",type:"Notes"},
+    {d:"Mid-PM",t:"Chromatography practical: Rf = distance spot moved / distance solvent front moved. Identify substances by Rf value.",type:"Notes"},
+    {d:"Evening",t:"Full timed Paper 4 section (40 min). Mark every question. List every mark scheme phrase you did not use.",type:"Exam Practice"}
+  ]},
+  {week:5,title:"Day 5 — Calculations and Conclusions",color:"#D4537E",badge:"Day 5",days:[
+    {d:"Morning",t:"Paper 4 calculation skills: percentage error = (uncertainty / measurement) x 100. Significant figures in final answers.",type:"Calculations"},
+    {d:"Mid-AM",t:"Practise 5 experimental calculation questions: moles from titration, concentration, percentage yield from practical data.",type:"Calculations"},
+    {d:"Afternoon",t:"Writing conclusions: state the relationship, quote values from your data, link to scientific theory. Avoid vague statements.",type:"Notes"},
+    {d:"Mid-PM",t:"Run all 9 module quizzes. Anything below 4/5 — re-read those notes immediately.",type:"Quiz"},
+    {d:"Evening",t:"Attempt 1 full Paper 4 conclusion + evaluation question (25 min). Mark carefully.",type:"Exam Practice"}
+  ]},
+  {week:6,title:"Day 6 — Full Mock Paper",color:"#BA7517",badge:"Day 6",days:[
+    {d:"Morning",t:"Timed full Paper 4 mock under exam conditions — 75 minutes, no notes, past paper questions only.",type:"Exam Practice"},
+    {d:"Mid-AM",t:"Mark entire mock against mark scheme. Calculate your score. Circle every question you dropped marks on.",type:"Review"},
+    {d:"Afternoon",t:"For every dropped mark: write the correct mark scheme answer in your own words. Understand WHY it scores.",type:"Review"},
+    {d:"Mid-PM",t:"Weak topic sprint: use the module notes and quizzes for any topic where you lost most marks.",type:"Practice"},
+    {d:"Evening",t:"Light review of practical technique checklist. No new content. Eat well and sleep early.",type:"Rest"}
+  ]},
+  {week:7,title:"Day 7 — Exam Day Prep",color:"#639922",badge:"Day 7",days:[
+    {d:"Morning",t:"Read through Paper 4 mark scheme language list. Learn key phrases: 'valid', 'accurate', 'precise', 'concordant', 'anomalous'.",type:"Review"},
+    {d:"Mid-AM",t:"Quick-fire: for each of the 9 topics, name one practical experiment and state what you would measure and how.",type:"Memorise"},
+    {d:"Afternoon",t:"Pack your exam bag: black pen, pencil, ruler, calculator, eraser. Check your exam timetable and room.",type:"Prep"},
+    {d:"Evening",t:"No new studying. Rest, sleep well, eat a good meal. You have done the work — trust it.",type:"Rest"}
+  ]}
+];
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+const qState = {}, clState = {}, balRevealed = {}, ppFilter = {topic:"all"};
+
+// ─── MODULE/TAB SWITCHING ─────────────────────────────────────────────────────
+function switchMod(id, btn){
+  document.querySelectorAll('.module').forEach(m=>m.classList.remove('active'));
+  document.getElementById('m-'+id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(id==='pastpaper') renderPP();
+  if(id==='schedule') renderSchedule();
+}
+
+function switchTab(mod, tab, btn){
+  const parent = document.getElementById('m-'+mod);
+  parent.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  parent.querySelector('#'+mod+'-'+tab).classList.add('active');
+  parent.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(tab==='quiz') renderQuiz(mod);
+  if(tab==='checklist') renderChecklist(mod);
+  if(tab==='series' && mod==='metals') renderReactivity();
+  if(tab==='phscale') renderPH();
+  if(tab==='balance') renderBalance();
+  if(tab==='factors') renderFactors();
+  if(tab==='products') renderElecProducts();
+  if(tab==='calc') {}
+}
+
+// ─── QUIZ ─────────────────────────────────────────────────────────────────────
+function renderQuiz(mod){
+  const c = document.getElementById('qc-'+mod);
+  if(!qState[mod]) qState[mod]={idx:0,score:0};
+  if(c.querySelector('.q-card')) return;
+  renderQ(mod);
+}
+function renderQ(mod){
+  const s=qState[mod], qs=quizData[mod], c=document.getElementById('qc-'+mod);
+  const col=MODULE_COLORS[mod]||'#1D9E75';
+  c.innerHTML='';
+  if(s.idx>=qs.length){
+    const pct = Math.round(s.score/qs.length*100);
+    c.innerHTML=`<div class="card" style="text-align:center;padding:2rem">
+      <div class="score-circle" style="border-color:${col}"><div class="score-num" style="color:${col}">${s.score}/${qs.length}</div><div class="score-sub">${pct}%</div></div>
+      <div style="font-size:15px;font-weight:500;margin-bottom:.5rem">${pct>=80?'Excellent!':pct>=60?'Good effort!':'Keep practising!'}</div>
+      <div style="font-size:13px;color:var(--text3);margin-bottom:1.5rem">${pct<80?'Review your notes and try again.':'Move on to the checklist to confirm mastery.'}</div>
+      <button class="btn-green" style="background:${col};border-color:${col}" onclick="resetQ('${mod}')">Try again</button>
+    </div>`;
+    return;
+  }
+  const q=qs[s.idx];
+  c.innerHTML=`<div class="q-card">
+    <div class="q-num">Question ${s.idx+1} of ${qs.length}</div>
+    <div class="q-progress"><div class="q-progress-fill" style="width:${(s.idx/qs.length*100).toFixed(0)}%;background:${col}"></div></div>
+    <div class="q-text">${q.q}</div>
+    <div class="q-opts">${q.opts.map((o,i)=>`<button class="q-opt" onclick="answerQ('${mod}',${i})">${o}</button>`).join('')}</div>
+    <div class="q-feedback" id="fb-${mod}"></div>
+  </div>`;
+}
+function answerQ(mod,chosen){
+  const col=MODULE_COLORS[mod]||'#1D9E75';
+  const s=qState[mod], q=quizData[mod][s.idx];
+  document.querySelectorAll(`#qc-${mod} .q-opt`).forEach(b=>{b.disabled=true;});
+  document.querySelectorAll(`#qc-${mod} .q-opt`)[q.ans].classList.add('correct');
+  const fb=document.getElementById('fb-'+mod);
+  if(chosen===q.ans){s.score++;fb.textContent='Correct! '+q.exp;fb.className='q-feedback show ok';}
+  else{document.querySelectorAll(`#qc-${mod} .q-opt`)[chosen].classList.add('wrong');fb.textContent='Not quite. '+q.exp;fb.className='q-feedback show no';}
+  const btn=document.createElement('button');
+  btn.className='btn-green';btn.style.background=col;btn.style.borderColor=col;
+  btn.textContent=s.idx+1<quizData[mod].length?'Next →':'See results';
+  btn.onclick=()=>{s.idx++;renderQ(mod);};
+  document.querySelector(`#qc-${mod} .q-card`).appendChild(btn);
+}
+function resetQ(mod){qState[mod]={idx:0,score:0};document.getElementById('qc-'+mod).innerHTML='';renderQ(mod);}
+
+// ─── CHECKLIST ────────────────────────────────────────────────────────────────
+function renderChecklist(mod){
+  const el=document.getElementById('cl-'+mod);
+  if(el.children.length) return;
+  const col=MODULE_COLORS[mod]||'#1D9E75';
+  if(!clState[mod]) clState[mod]=Array(checklists[mod].length).fill(false);
+  checklists[mod].forEach((item,i)=>{
+    const li=document.createElement('li');
+    const done=clState[mod][i];
+    const doneStyle=done?`background:${col};border-color:${col}`:'';
+    li.innerHTML=`<div class="cb${done?' done':''}" id="cb-${mod}-${i}" style="${doneStyle}" onclick="toggleCl('${mod}',${i})">${done?'✓':''}</div><span>${item}</span>`;
+    el.appendChild(li);
+  });
+}
+function toggleCl(mod,i){
+  const col=MODULE_COLORS[mod]||'#1D9E75';
+  clState[mod][i]=!clState[mod][i];
+  const cb=document.getElementById('cb-'+mod+'-'+i);
+  const done=clState[mod][i];
+  cb.className='cb'+(done?' done':'');
+  cb.style.background=done?col:'';
+  cb.style.borderColor=done?col:'';
+  cb.textContent=done?'✓':'';
+}
+
+// ─── BALANCE ─────────────────────────────────────────────────────────────────
+function renderBalance(){
+  const el=document.getElementById('balance-container');
+  if(el.children.length) return;
+  balanceEqs.forEach((eq,i)=>{
+    const d=document.createElement('div');
+    d.style.cssText='background:var(--surface2);border-radius:var(--radius);padding:.75rem 1rem;margin-bottom:.75rem';
+    d.innerHTML=`<div style="font-size:14px;font-weight:500;margin-bottom:6px;font-family:JetBrains Mono,monospace">${eq.u}</div>
+    <button class="btn-outline" onclick="revealBal(${i},this)">Reveal balanced form</button>
+    <div id="bal-${i}" style="display:none;margin-top:.75rem;padding:.75rem;background:var(--green-light);border-radius:var(--radius);border-left:3px solid var(--green)">
+      <div style="font-size:14px;font-weight:600;font-family:JetBrains Mono,monospace;color:var(--green);margin-bottom:4px">${eq.b}</div>
+      <div style="font-size:12px;color:#0F4F3A">Hint: ${eq.h}</div>
+    </div>`;
+    el.appendChild(d);
+  });
+}
+function revealBal(i,btn){document.getElementById('bal-'+i).style.display='block';btn.style.display='none';}
+
+// ─── REACTIVITY ───────────────────────────────────────────────────────────────
+function renderReactivity(){
+  const el=document.getElementById('reactivity-container');
+  if(el.children.length) return;
+  reactivityData.forEach(m=>{
+    const d=document.createElement('div');
+    d.className='metal-pill';
+    d.style.cssText=`background:${m.color}18;border:1px solid ${m.color}55;color:${m.color}`;
+    d.textContent=m.n;d.title=m.full;
+    d.onclick=()=>{document.getElementById('metal-info').innerHTML=`<strong>${m.full}</strong><br>${m.detail}`;};
+    el.appendChild(d);
+  });
+}
+
+// ─── PH ───────────────────────────────────────────────────────────────────────
+function renderPH(){
+  const el=document.getElementById('ph-scale-container');
+  if(el.children.length) return;
+  phData.forEach(p=>{
+    const row=document.createElement('div');row.className='ph-row';
+    const barW=Math.max(6,Math.round((p.ph===0?0.5:p.ph)/14*300));
+    row.innerHTML=`<div class="ph-num" style="color:${p.c}">${p.ph}</div><div class="ph-bar" style="width:${barW}px;background:${p.c}"></div><div class="ph-lbl">${p.lbl}</div>`;
+    el.appendChild(row);
+  });
+}
+
+// ─── BOND TOOL ───────────────────────────────────────────────────────────────
+function showBond(type){
+  const colors={ionic:'#378ADD',covalent:'#1D9E75',metallic:'#BA7517',giant:'#7F77DD'};
+  const col=colors[type]||'#1D9E75';
+  const el=document.getElementById('bond-result');
+  el.style.cssText=`background:${col}15;border-left:3px solid ${col};padding:.75rem 1rem;border-radius:0 10px 10px 0;font-size:14px;color:var(--text);margin-top:.75rem`;
+  el.innerHTML=bondDetails[type];
+}
+
+// ─── MOLE CALC ───────────────────────────────────────────────────────────────
+function calcMoles(){
+  const m=parseFloat(document.getElementById('c-mass').value),
+        mr=parseFloat(document.getElementById('c-mr').value),
+        n=parseFloat(document.getElementById('c-mol').value);
+  const r=document.getElementById('moles-result');
+  let filled=[!isNaN(m),!isNaN(mr),!isNaN(n)].filter(Boolean).length;
+  if(filled<2){r.textContent='Enter any two values.';return;}
+  if(!isNaN(m)&&!isNaN(mr)){const ans=m/mr;document.getElementById('c-mol').value=ans.toFixed(4);r.textContent=`Moles = ${m} ÷ ${mr} = ${ans.toFixed(4)} mol`;}
+  else if(!isNaN(n)&&!isNaN(mr)){const ans=n*mr;document.getElementById('c-mass').value=ans.toFixed(3);r.textContent=`Mass = ${n} × ${mr} = ${ans.toFixed(3)} g`;}
+  else if(!isNaN(m)&&!isNaN(n)){const ans=m/n;document.getElementById('c-mr').value=ans.toFixed(2);r.textContent=`Molar mass = ${m} ÷ ${n} = ${ans.toFixed(2)} g/mol`;}
+}
+function calcGas(){
+  const n=parseFloat(document.getElementById('g-mol').value),
+        v=parseFloat(document.getElementById('g-vol').value);
+  const r=document.getElementById('gas-result');
+  if(!isNaN(n)){r.textContent=`Volume = ${n} × 24 = ${(n*24).toFixed(3)} dm³`;}
+  else if(!isNaN(v)){r.textContent=`Moles = ${v} ÷ 24 = ${(v/24).toFixed(4)} mol`;}
+}
+function resetGas(){document.getElementById('g-mol').value='';document.getElementById('g-vol').value='';document.getElementById('gas-result').textContent='Enter a value above';}
+
+// ─── FACTORS ─────────────────────────────────────────────────────────────────
+function renderFactors(){
+  const el=document.getElementById('factors-btns');
+  if(el.children.length) return;
+  factorsData.forEach(f=>{
+    const btn=document.createElement('button');
+    btn.className='bond-btn';btn.textContent=f.f;
+    btn.style.cssText=`border:1.5px solid ${f.color};color:${f.color};padding:6px 14px;border-radius:20px;cursor:pointer;background:transparent;margin:3px;font-size:13px;transition:all .15s`;
+    btn.onmouseenter=()=>{btn.style.background=f.color;btn.style.color='#fff';};
+    btn.onmouseleave=()=>{btn.style.background='transparent';btn.style.color=f.color;};
+    btn.onclick=()=>{
+      const det=document.getElementById('factors-detail');
+      det.style.cssText=`background:${f.color}15;border-left:3px solid ${f.color};padding:.75rem 1rem;border-radius:0 var(--radius) var(--radius) 0;font-size:14px;color:var(--text)`;
+      det.innerHTML=`<strong style="color:${f.color}">${f.f}:</strong> ${f.detail}`;
+    };
+    el.appendChild(btn);
+  });
+}
+
+// ─── ELEC PRODUCTS ────────────────────────────────────────────────────────────
+function renderElecProducts(){
+  const el=document.getElementById('elec-btns');
+  if(el.children.length) return;
+  const tealCol='#1D9E75';
+  electrolytes.forEach((e,i)=>{
+    const btn=document.createElement('button');
+    btn.style.cssText=`border:1.5px solid ${tealCol};color:${tealCol};padding:5px 12px;border-radius:20px;cursor:pointer;background:transparent;margin:3px;font-size:12px;transition:all .15s`;
+    btn.textContent=e.lbl;
+    btn.onmouseenter=()=>{btn.style.background=tealCol;btn.style.color='#fff';};
+    btn.onmouseleave=()=>{btn.style.background='transparent';btn.style.color=tealCol;};
+    btn.onclick=()=>{
+      const res=document.getElementById('elec-result');
+      res.style.cssText='background:#E1F5EE;border-left:3px solid #1D9E75;padding:.75rem 1rem;border-radius:0 10px 10px 0;font-size:14px';
+      res.innerHTML=`<strong style="color:#085041">${e.lbl}</strong><br>
+        <span style="color:#185FA5">&#x229B; Cathode: </span><span style="color:var(--text)">${e.cathode}</span><br>
+        <span style="color:#D85A30">&#x229A; Anode: </span><span style="color:var(--text)">${e.anode}</span><br>
+        <em style="color:var(--text2);font-size:12px">${e.note}</em>`;
+    };
+    el.appendChild(btn);
+  });
+}
+
+// ─── PAST PAPERS ─────────────────────────────────────────────────────────────
+function renderPP(){
+  const fb=document.getElementById('pp-filter-btns');
+  if(fb.children.length) return;
+  const topicColors={
+    'all':'#534AB7','Atomic Structure':'#1D9E75','Bonding':'#7F77DD',
+    'Chemical Reactions':'#D85A30','Acids & Bases':'#378ADD','Metals':'#D4537E',
+    'Organic Chemistry':'#BA7517','Moles':'#639922','Rates of Reaction':'#E24B4A','Electrochemistry':'#085041'
+  };
+  const topics=['all',...new Set(pastPaperQs.map(q=>q.topic))];
+  topics.forEach(t=>{
+    const col=topicColors[t]||'#534AB7';
+    const btn=document.createElement('button');
+    btn.style.cssText=`border:1.5px solid ${col};color:${col};padding:5px 12px;border-radius:20px;cursor:pointer;background:transparent;margin:3px;font-size:12px;font-weight:500;transition:all .15s`;
+    btn.textContent=t==='all'?'All topics':t;
+    if(t==='all'){btn.style.background=col;btn.style.color='#fff';}
+    btn.onclick=()=>{
+      ppFilter.topic=t;
+      document.querySelectorAll('#pp-filter-btns button').forEach(b=>{
+        const bc=topicColors[ppFilter.topic]||'#534AB7';
+        b.style.background='transparent';
+        b.style.color=topicColors[b.textContent==='All topics'?'all':b.textContent]||'#534AB7';
+      });
+      btn.style.background=col;btn.style.color='#fff';
+      renderPPQuestions();
+    };
+    fb.appendChild(btn);
+  });
+  renderPPQuestions();
+}
+function renderPPQuestions(){
+  const el=document.getElementById('pp-questions');el.innerHTML='';
+  const filtered=ppFilter.topic==='all'?pastPaperQs:pastPaperQs.filter(q=>q.topic===ppFilter.topic);
+  filtered.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='pp-q';
+    const topicBadgeColors={
+      'Atomic Structure':'#1D9E75','Bonding':'#7F77DD','Chemical Reactions':'#D85A30',
+      'Acids & Bases':'#378ADD','Metals':'#D4537E','Organic Chemistry':'#BA7517',
+      'Moles':'#639922','Rates of Reaction':'#E24B4A','Electrochemistry':'#085041'
+    };
+    const tc=topicBadgeColors[q.topic]||'#534AB7';
+    d.innerHTML=`<div class="pp-meta">
+      <span style="display:inline-block;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:600;background:${tc}18;color:${tc};border:1px solid ${tc}44">${q.topic}</span>
+      <span class="badge ${q.type==='extended'?'b-amber':'b-teal'}">${q.type==='extended'?'Extended':'Short answer'}</span>
+      <span class="pp-marks">[${q.marks} marks]</span>
+    </div>
+    <div style="font-size:14px;line-height:1.7;margin-bottom:1rem;color:var(--text)">${q.q}</div>
+    <button class="btn-outline" onclick="toggleMS(this,'ms-pp-${i}')">Show mark scheme</button>
+    <div class="pp-ans" id="ms-pp-${i}"><strong>Mark Scheme:</strong><br><span style="line-height:1.8">${q.ms}</span></div>`;
+    el.appendChild(d);
+  });
+}
+function toggleMS(btn,id){
+  const el=document.getElementById(id);
+  const showing=el.classList.contains('show');
+  el.classList.toggle('show',!showing);
+  btn.textContent=showing?'Show mark scheme':'Hide mark scheme';
+}
+
+// ─── SCHEDULE ─────────────────────────────────────────────────────────────────
+function renderSchedule(){
+  const el=document.getElementById('schedule-container');
+  if(el.children.length) return;
+  const typeColor={'Notes':'b-teal','Practice':'b-blue','Calculations':'b-purple','Past Papers':'b-red','Exam Practice':'b-red','Memorise':'b-amber','Quiz':'b-green','Review':'b-amber','Rest':'b-green','Prep':'b-teal'};
+  scheduleData.forEach((w,wi)=>{
+    const d=document.createElement('div');d.className='week-block';
+    const c=w.color||'#1D9E75';
+    d.innerHTML=`<div class="week-header" onclick="toggleWeek(${wi})" style="background:${c}15;border-bottom:1px solid ${c}33">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="background:${c};color:#fff;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px">${w.badge||('Day '+w.week)}</span>
+        <div class="week-title" style="color:${c}">${w.title}</div>
+      </div>
+      <div class="week-badge">${w.days.length} sessions ▾</div>
+    </div>
+    <div class="week-body${wi===0?' open':''}" id="week-${wi}">
+      ${w.days.map(day=>`<div class="day-row">
+        <div class="day-label" style="color:${c}">${day.d}</div>
+        <div class="day-task">${day.t}</div>
+        <div class="day-type"><span class="badge ${typeColor[day.type]||'b-teal'}">${day.type}</span></div>
+      </div>`).join('')}
+    </div>`;
+    el.appendChild(d);
+  });
+}
+function toggleWeek(i){
+  const el=document.getElementById('week-'+i);
+  el.classList.toggle('open');
+}
+</script>
+</body>
+</html>
